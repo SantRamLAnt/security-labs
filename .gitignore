@@ -1,3 +1,6 @@
 __pycache__/
 ci/ai-review/work/
 ci/ai-review/work-key.json
+flood/data/
+flood/.pytest_cache/
+**/__pycache__/
