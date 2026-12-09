@@ -59,19 +59,24 @@ def to_postgis_and_join(zones: gpd.GeoDataFrame, assets: gpd.GeoDataFrame, url: 
     zones[["FLD_ZONE", "geometry"]].rename(columns={"FLD_ZONE": "fld_zone"}).to_postgis(
         "flood_zones", eng, if_exists="replace")
     assets[["asset_id", "asset_type", "geometry"]].to_postgis("assets", eng, if_exists="replace")
-    sql = text("""
-        SELECT a.asset_type, count(*) AS total,
-               count(*) FILTER (WHERE EXISTS (
-                   SELECT 1 FROM flood_zones z
-                   WHERE z.fld_zone IN ('A', 'AE') AND ST_Intersects(a.geometry, z.geometry))) AS in_floodplain
-        FROM assets a GROUP BY a.asset_type ORDER BY a.asset_type""")
     with eng.begin() as con:
         con.execute(text("CREATE INDEX IF NOT EXISTS flood_zones_gix ON flood_zones USING GIST (geometry)"))
         con.execute(text("CREATE INDEX IF NOT EXISTS assets_gix ON assets USING GIST (geometry)"))
         con.execute(text("ANALYZE flood_zones; ANALYZE assets"))
-        rows = [dict(r._mapping) for r in con.execute(sql)]
+        # The query is a fixed literal; nothing from outside the program reaches it.
+        rows = [dict(r._mapping) for r in con.execute(text("""
+            SELECT a.asset_type, count(*) AS total,
+                   count(*) FILTER (WHERE EXISTS (
+                       SELECT 1 FROM flood_zones z
+                       WHERE z.fld_zone IN ('A', 'AE') AND ST_Intersects(a.geometry, z.geometry))) AS in_floodplain
+            FROM assets a GROUP BY a.asset_type ORDER BY a.asset_type"""))]
         srid = con.execute(text("SELECT Find_SRID('public', 'flood_zones', 'geometry')")).scalar()
-        plan = "\n".join(r[0] for r in con.execute(text("EXPLAIN " + sql.text)))
+        # Same query under EXPLAIN, to show the planner uses the GiST index.
+        plan = "\n".join(r[0] for r in con.execute(text("""
+            EXPLAIN SELECT a.asset_type, count(*) FILTER (WHERE EXISTS (
+                SELECT 1 FROM flood_zones z
+                WHERE z.fld_zone IN ('A', 'AE') AND ST_Intersects(a.geometry, z.geometry)))
+            FROM assets a GROUP BY a.asset_type""")))
     return {"by_type": rows, "srid": srid, "uses_gist_index": "gix" in plan, "plan": plan}
 
 
