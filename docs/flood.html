@@ -140,7 +140,15 @@ section.project h2{font-size:clamp(28px,4.2vw,42px)}
       </table>
     </div>
     <p>Mains are flagged more often than points because a line only has to cross the floodplain somewhere along its length. Because the locations are synthetic, the percentages show how the method behaves and say nothing about a real system. On a real utility&#8217;s assets the same run would be the first screen of a resilience study.</p>
-    <!--FIG_MAP-->
+    <figure>
+      <a href="img/flood/pro-map.jpg" target="_blank" rel="noopener"><img src="img/flood/pro-map.jpg" alt="ArcGIS Pro map of Hampden County: FEMA zones A and AE in blue along the Connecticut, Westfield, Chicopee and Quaboag rivers, synthetic hydrants and valves as dots, and assets in the floodplain in red" loading="lazy"></a>
+      <figcaption>The pipeline&#8217;s outputs mapped in ArcGIS Pro 3.8: FEMA zones A and AE in blue, synthetic assets in grey, and the ones touching the floodplain in red. Exported from the map view by <code>flood/arcgis/pro_map.py</code>.</figcaption>
+    </figure>
+    <p>Pro opened the outputs through a GeoPackage (<code>flood/arcgis/to_gpkg.py</code>), and its own cursor over the layers counted 40 of 300 mains and 68 of 1,500 hydrants and valves in the floodplain. That&#8217;s the same answer as GeoPandas and PostGIS, from a third tool.</p>
+    <figure>
+      <a href="img/flood/pro-window.jpg" target="_blank" rel="noopener"><img src="img/flood/pro-window.jpg" alt="ArcGIS Pro window with the Contents pane listing the three layers and their symbology, the map of Hampden County, and the Python window" loading="lazy"></a>
+      <figcaption>The ArcGIS Pro project, with the layers and their unique-value symbology in the Contents pane.</figcaption>
+    </figure>
   </div>
 </section>
 
@@ -158,6 +166,7 @@ section.project h2{font-size:clamp(28px,4.2vw,42px)}
         <tr><td class="k">Repeat in SQL</td><td>PostGIS 3.4, GiST indexes, <code>ST_Intersects</code></td><td>35, 33 and 40 again, SRID 26986, index used, or the run fails</td></tr>
         <tr><td class="k">Raster</td><td>Rasterio, rio-cogeo</td><td>7,780 &#215; 3,854 Cloud Optimized GeoTIFF at 10 m, 512 &#215; 512 tiles, overviews at 2, 4 and 8, passes <code>rio-cogeo validate</code></td></tr>
         <tr><td class="k">Vector</td><td>GeoParquet</td><td>Zones and screened assets with the CRS kept</td></tr>
+        <tr><td class="k">Map</td><td>ArcGIS Pro 3.8, ArcPy</td><td>Pro counts 40 and 68 again from the GeoPackage</td></tr>
         <tr><td class="k">Catalog</td><td>PySTAC</td><td>STAC catalog validated against the STAC JSON schemas in CI</td></tr>
       </table>
     </div>
