@@ -1,0 +1,82 @@
+name: Flood-risk pipeline
+
+# Pulls FEMA's National Flood Hazard Layer for Hampden County, MA, screens synthetic
+# water assets against the 1% annual chance floodplain, and writes a Cloud Optimized
+# GeoTIFF, GeoParquet and a STAC catalog. Everything runs inside the pipeline's own
+# container; PostGIS runs as a service container and repeats the join in SQL.
+# The five required security gates in security-gates.yml scan this code too.
+
+on:
+  push:
+    paths: ["flood/**", "infra/flood-storage/**", ".github/workflows/flood.yml"]
+  pull_request:
+    paths: ["flood/**", "infra/flood-storage/**", ".github/workflows/flood.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pipeline:
+    name: Flood-risk pipeline (container)
+    runs-on: ubuntu-latest
+    services:
+      postgis:
+        image: postgis/postgis:16-3.4
+        env:
+          POSTGRES_PASSWORD: ci
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s
+          --health-timeout 5s --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build the pipeline image
+        run: docker build -t floodrisk:ci flood/
+
+      - name: Unit tests, inside the container (offline, synthetic flood layer)
+        run: docker run --rm --entrypoint python floodrisk:ci -m pytest -q tests
+
+      - name: Run the pipeline against FEMA NFHL, inside the container
+        run: |
+          mkdir -p flood/data && chmod 777 flood/data
+          docker run --rm --network host -v "$PWD/flood/data:/app/data" \
+            -e POSTGIS_URL=postgresql+psycopg2://postgres:ci@localhost:5432/postgres \
+            floodrisk:ci --pull --raw data/raw/nfhl_hampden.geojson --out data/out | tee run.log
+
+      - name: Validate the STAC catalog against its JSON schemas
+        run: |
+          docker run --rm -v "$PWD/flood/data:/app/data" --entrypoint python floodrisk:ci -c \
+            "import pystac; c = pystac.read_file('data/out/stac/catalog.json'); n = c.validate_all(); print('STAC objects validated:', n)"
+
+      - name: Summary
+        if: always()
+        run: |
+          r=flood/data/out/result.json
+          [ -f "$r" ] || { echo "no result.json" >> "$GITHUB_STEP_SUMMARY"; exit 0; }
+          python3 - "$r" >> "$GITHUB_STEP_SUMMARY" <<'PY'
+          import json, sys
+          r = json.load(open(sys.argv[1]))
+          p = r.get("provenance", {})
+          print("### Hampden County, MA: synthetic water assets in the 1% annual chance floodplain\n")
+          print(f"Source: {p.get('publisher')} ({p.get('feature_count')} features, retrieved {p.get('retrieved_at')})  ")
+          print(f"Repair: {r['repair']['invalid_before']} invalid geometries in, {r['repair']['invalid_after']} out  ")
+          print(f"Floodplain (A, AE): {r['floodplain_polygons']} polygons, {r['floodplain_area_km2']} km²\n")
+          print("| Asset type | Total | In floodplain | % |\n|---|---|---|---|")
+          for t in r["by_type"]:
+              print(f"| {t['asset_type']} | {t['total']} | {t['in_floodplain']} | {t['pct']} |")
+          pg = r.get("postgis", {})
+          print(f"\nPostGIS repeat of the join: SRID {pg.get('srid')}, GiST index used: {pg.get('uses_gist_index')}, matches GeoPandas: {pg.get('matches_geopandas')}  ")
+          c = r.get("cog", {})
+          print(f"COG: {c.get('width')}x{c.get('height')} at {c.get('cell_m')} m, blocks {c.get('block')}, overviews {c.get('overviews')}, rio-cogeo valid: {c.get('cog_valid')}")
+          PY
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: flood-outputs
+          path: |
+            flood/data/out/
+            flood/data/raw/provenance.json
+          if-no-files-found: warn

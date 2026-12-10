@@ -161,7 +161,7 @@ jobs:
           pip install --quiet semgrep
           # --error makes findings exit non-zero. Without it semgrep reports and exits 0.
           set +e
-          semgrep scan --config p/python --config p/secrets --error --metrics=off app/ 2>&1 | tee gate.out
+          semgrep scan --config p/python --config p/secrets --error --metrics=off app/ flood/ 2>&1 | tee gate.out
           rc=${PIPESTATUS[0]}
           { echo '### Gate 3 Semgrep (exit '"$rc"')'; echo '```'; sed 's/\x1b\[[0-9;]*m//g' gate.out | tail -n 80; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           exit $rc
@@ -177,5 +177,8 @@ jobs:
           set +e
           ./trivy fs app/ --scanners vuln --severity CRITICAL,HIGH --ignore-unfixed --exit-code 1 --no-progress 2>&1 | tee gate.out
           rc=${PIPESTATUS[0]}
+          # The flood pipeline's pinned Python dependencies are held to the same bar.
+          ./trivy fs flood/ --scanners vuln --severity CRITICAL,HIGH --ignore-unfixed --exit-code 1 --no-progress 2>&1 | tee -a gate.out
+          rc2=${PIPESTATUS[0]}; [ "$rc" = 0 ] && rc=$rc2
           { echo '### Gate 4 Trivy (exit '"$rc"')'; echo '```'; sed 's/\x1b\[[0-9;]*m//g' gate.out | tail -n 80; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           exit $rc
