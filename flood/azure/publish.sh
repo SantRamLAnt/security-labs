@@ -21,9 +21,14 @@ if [ "${1:-}" = "destroy" ]; then
 fi
 
 echo "== 1. Run the pipeline (pulls FEMA NFHL live)"
-python3 -m venv .venv-flood && . .venv-flood/bin/activate
+[ -d .venv-flood ] || python3 -m venv .venv-flood
+. .venv-flood/bin/activate
 pip install --quiet -r flood/requirements.txt
-(cd flood && python -m floodrisk --pull --raw data/raw/nfhl_hampden.geojson --out data/out | tail -n 25)
+if [ -f flood/data/out/floodplain_10m_cog.tif ] && [ "${RERUN:-0}" != 1 ]; then
+  echo "   outputs already built this session; set RERUN=1 to pull again"
+else
+  (cd flood && python -m floodrisk --pull --raw data/raw/nfhl_hampden.geojson --out data/out | tail -n 25)
+fi
 
 echo "== 2. Terraform: resource group, storage account, private container"
 $TF init -input=false -no-color | tail -n 2

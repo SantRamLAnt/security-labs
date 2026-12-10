@@ -56,6 +56,7 @@ resource "azurerm_storage_account" "outputs" {
   #checkov:skip=CKV2_AZURE_1:Public FEMA-derived and synthetic outputs only; customer-managed keys need a Key Vault this does not justify
   #checkov:skip=CKV2_AZURE_33:No VNet; access is limited by the IP firewall and user delegation SAS instead of a private endpoint
   #checkov:skip=CKV_AZURE_206:LRS is deliberate for a disposable account; outputs are reproducible from the pipeline
+  #checkov:skip=CKV_AZURE_33:Blob-only store, no queues; queue logging is a data-plane call Entra-only accounts cannot make from Cloud Shell
   #checkov:skip=CKV_AZURE_59:Range reads over HTTPS are the point of a COG; the firewall default-denies and only allowed_ips pass
   name                     = "${var.prefix}out01"
   resource_group_name      = azurerm_resource_group.flood.name
@@ -92,16 +93,6 @@ resource "azurerm_storage_account" "outputs" {
     }
     container_delete_retention_policy {
       days = 7
-    }
-  }
-
-  queue_properties {
-    logging {
-      delete                = true
-      read                  = true
-      write                 = true
-      version               = "1.0"
-      retention_policy_days = 7
     }
   }
 
