@@ -162,7 +162,10 @@ section.project h2{font-size:clamp(28px,4.2vw,42px)}
       </table>
     </div>
     <p>The whole thing runs inside a Docker image built from <code>python:3.13-slim</code>. Rasterio and pyogrio ship GDAL in their wheels, so there&#8217;s no license server and no system GDAL build. PostGIS runs beside it as a CI service container.</p>
-    <!--FIG_CI-->
+    <figure>
+      <a href="img/flood/ci-summary.png" target="_blank" rel="noopener"><img src="img/flood/ci-summary.png" alt="GitHub Actions job summary: 2,084 FEMA features, 5 invalid geometries repaired, 992 floodplain polygons, asset counts by type, PostGIS match and a valid COG" loading="lazy"></a>
+      <figcaption>The job summary GitHub wrote for run 9, which pulled FEMA&#8217;s data live and ran the pipeline in its container. <a href="https://github.com/SantRamLAnt/security-labs/actions/runs/48445934325" target="_blank" rel="noopener">Open on GitHub</a></figcaption>
+    </figure>
   </div>
 </section>
 
@@ -188,7 +191,11 @@ section.project h2{font-size:clamp(28px,4.2vw,42px)}
     <h2>The data pipeline goes through the same five required gates</h2>
     <p>Gate 2 runs Checkov and my own OPA policies on the Terraform for the Azure output store. Gate 3 runs Semgrep on the Python, and Gate 4 runs Trivy on the pinned dependencies. On the first push Semgrep blocked the merge: I had built one SQL statement by joining strings. Nothing outside the program could reach it, but the pattern was wrong, so I fixed the code instead of silencing the rule.</p>
     <p>The output store allows no anonymous access and has no account keys. Reads use a short-lived user delegation SAS tied to an Entra ID identity, behind a firewall that admits only listed addresses. A Cloud Optimized GeoTIFF is still read by HTTP range request that way; it doesn&#8217;t need a public container.</p>
-    <!--FIG_AZURE-->
+    <p>I stood the store up with that Terraform from Azure Cloud Shell and uploaded the outputs. A request with no credentials was refused (HTTP 409, public access not permitted). A one-hour user delegation SAS got <code>206 Partial Content</code> for the first 16 KB. Then GDAL opened the COG over HTTP and read one 512 &#215; 512 tile: 3 range requests and 28,557 of the file&#8217;s 428,060 bytes, 6.7%. Reading a piece without downloading the whole file is what the format is for.</p>
+    <figure>
+      <a href="img/flood/azure-publish.png" target="_blank" rel="noopener"><img src="img/flood/azure-publish.png" alt="Azure Cloud Shell output: Terraform apply, upload of six files, anonymous read refused with HTTP 409, a 206 Partial Content range response, and a remote window read using 6.7 percent of the file" loading="lazy"></a>
+      <figcaption>The publish script in Azure Cloud Shell: <code>flood/azure/publish.sh</code>. The storage account is disposable and torn down with <code>publish.sh destroy</code>.</figcaption>
+    </figure>
   </div>
 </section>
 
