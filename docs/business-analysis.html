@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Business Analysis Work Samples · Luis Santiago-Ramirez</title>
+<meta name="description" content="A requirements document, a test plan, the SQL that tests it, a vendor data-exchange procedure and a one-page job aid, written around one utility problem: closed work orders with no matching GIS edit.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<style>
+:root{
+  color-scheme: dark;
+  --bg:#07090A; --bg-2:#0D1114; --bg-3:#12181C;
+  --ink:#E9EEF0; --ink-2:#97A3A8; --ink-3:#5E6B71;
+  --rule:#1A2227; --rule-2:#27333A;
+  --cy:#2FD4C4; --cy-dim:#0E6F67;
+  --red:#E5484D; --amb:#E8A33D; --grn:#3DD68C;
+  --display:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--display);
+  font-size:17px;line-height:1.62;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.wrap{max-width:980px;margin:0 auto;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{text-wrap:balance;margin:0}
+h1{font-weight:700;font-size:clamp(36px,6.4vw,68px);line-height:1.02;letter-spacing:-0.035em}
+h2{font-weight:600;font-size:clamp(25px,3.6vw,36px);line-height:1.12;letter-spacing:-0.025em;margin-bottom:20px}
+h3{font-weight:600;font-size:19px;line-height:1.3;margin:30px 0 10px}
+p{margin:0 0 17px;max-width:68ch;color:var(--ink-2)}
+p strong,li strong{color:var(--ink);font-weight:600}
+ul{padding-left:20px;margin:0 0 17px;max-width:68ch;color:var(--ink-2)}
+li{margin-bottom:6px}
+a{color:var(--cy);text-decoration:none;border-bottom:1px solid rgba(47,212,196,.3)}
+a:hover{border-bottom-color:var(--cy)}
+a:focus-visible{outline:2px solid var(--cy);outline-offset:3px;border-radius:2px}
+code{font-family:var(--mono);font-size:.86em;background:var(--bg-3);border:1px solid var(--rule-2);
+  border-radius:3px;padding:1px 5px;color:var(--ink)}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--cy);margin:0 0 14px}
+.eyebrow .n{color:var(--ink-3)}
+section{padding-block:clamp(48px,7vw,88px);border-top:1px solid var(--rule)}
+.hero{padding-block:clamp(48px,8vw,90px) clamp(34px,5vw,54px)}
+.kick{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-3);margin:0 0 24px}
+.sub{font-size:clamp(18px,2.4vw,22px);line-height:1.45;color:var(--ink-2);max-width:46ch;margin:22px 0 0}
+.links{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:26px;font-family:var(--mono);font-size:13px}
+.honest{border:1px solid var(--rule-2);border-left:3px solid var(--cy);background:var(--bg-3);
+  padding:20px 22px;margin-top:34px;border-radius:3px;max-width:76ch}
+.honest .lbl{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--cy);display:block;margin-bottom:8px;font-weight:700}
+.honest p{margin:0 0 8px;font-size:15.5px;max-width:none}
+.honest p:last-child{margin:0}
+.tablewrap{overflow-x:auto;margin:22px 0 26px;border:1px solid var(--rule);border-radius:3px}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th{text-align:left;font-family:var(--mono);font-size:10px;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--ink-3);background:var(--bg-3);padding:10px 13px;font-weight:500;border-bottom:1px solid var(--rule-2)}
+td{padding:10px 13px;border-bottom:1px solid var(--rule);vertical-align:top;color:var(--ink-2)}
+tr:last-child td{border-bottom:0}
+td.k{color:var(--ink);font-weight:500;white-space:nowrap}
+td.num,th.num{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums}
+.wide table{min-width:640px}
+.matrix{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin:22px 0 10px}
+.mx{border:1px solid var(--rule);border-radius:3px;background:var(--bg-2);padding:14px 14px 10px;overflow-x:auto}
+.mx .cap{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);margin-bottom:10px}
+.mx table{font-family:var(--mono);font-size:12.5px;min-width:0;width:auto}
+.mx th,.mx td{padding:4px 8px;border:0;text-align:center;background:none}
+.mx th{font-size:9.5px;letter-spacing:.04em;color:var(--ink-3)}
+.mx th.row{text-align:right;padding-right:12px}
+.mx td.p{color:var(--grn)} .mx td.m{color:var(--red)} .mx td.z{color:#2c383e}
+.mx .note{font-family:var(--mono);font-size:12px;color:var(--ink-2);margin-top:8px}
+.tag{font-family:var(--mono);font-size:10px;letter-spacing:.08em;padding:3px 8px;border-radius:3px;white-space:nowrap;font-weight:700}
+.tag.done{background:rgba(61,214,140,.12);color:var(--grn);border:1px solid rgba(61,214,140,.3)}
+.tag.now{background:rgba(47,212,196,.10);color:var(--cy);border:1px solid rgba(47,212,196,.32)}
+.tag.next{background:rgba(232,163,61,.12);color:var(--amb);border:1px solid rgba(232,163,61,.3)}
+.src{font-family:var(--mono);font-size:12px;color:var(--ink-3);margin-top:-6px}
+footer{border-top:1px solid var(--rule);padding-block:34px 48px;font-family:var(--mono);font-size:12px;color:var(--ink-3)}
+footer p{color:var(--ink-3);max-width:none;margin:0 0 6px}
+figure{margin:22px 0 26px}
+figure img{display:block;width:100%;height:auto;border:1px solid var(--rule-2);border-radius:3px}
+figure a{border-bottom:0}
+figcaption{font-family:var(--mono);font-size:12px;line-height:1.5;color:var(--ink-3);margin-top:8px;max-width:76ch}
+figcaption a{border-bottom:1px solid rgba(47,212,196,.3)}
+figure.small img{max-width:820px}
+@media (max-width:640px){
+  .wide table{min-width:0}
+  .wide tr:first-child{display:none}
+  .wide tr{display:block;padding:12px 14px;border-bottom:1px solid var(--rule)}
+  .wide tr:last-child{border-bottom:0}
+  .wide td{display:block;border:0;padding:2px 0;text-align:left}
+  .wide td.k{white-space:normal;font-size:15.5px;margin-bottom:4px}
+  .wide td.num::before{content:"Policy denials: ";font-family:var(--display);color:var(--ink-3)}
+}
+@media print{
+  :root{--bg:#fff;--bg-2:#fff;--bg-3:#f4f6f7;--ink:#111;--ink-2:#333;--ink-3:#666;--rule:#ddd;--rule-2:#ccc;--cy:#0b6e66}
+  section{padding-block:22px;break-inside:auto} .hero{padding-block:10px 16px}
+  .mx td.z{color:#bbb}
+}
+.toc{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:8px;font-size:16px}
+.toc .n,.parts .n{font-family:var(--mono);color:var(--cy);margin-right:12px;font-size:13px}
+.toc a,.parts a{border-bottom:0}
+section.project{background:var(--bg-3)}
+section.project h2{font-size:clamp(28px,4.2vw,42px)}
+.parts{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:6px;font-size:15.5px}
+</style>
+
+<style>
+.svgwrap{margin:22px 0 26px;border:1px solid var(--rule);border-radius:3px;background:var(--bg-2);padding:14px;overflow-x:auto}
+.svgwrap svg{display:block;width:100%;min-width:640px;height:auto}
+.svgwrap text{font-family:var(--display);font-size:13px;fill:var(--ink)}
+.svgwrap .box{fill:var(--bg-3);stroke:var(--rule-2)}
+.svgwrap .bad{stroke:var(--red)} .svgwrap .good{stroke:var(--cy)}
+.svgwrap .arr{stroke:var(--ink-3);stroke-width:1.5;fill:none;marker-end:url(#ah)}
+.svgwrap .lbl{font-family:var(--mono);font-size:11px;fill:var(--ink-3);letter-spacing:.08em}
+pre{font-family:var(--mono);font-size:12.5px;line-height:1.5;background:var(--bg-3);border:1px solid var(--rule-2);border-radius:3px;padding:14px 16px;overflow-x:auto;color:var(--ink);max-width:100%}
+.pass{color:var(--grn);font-family:var(--mono);font-size:12px}
+ol.steps{padding-left:22px;max-width:70ch;color:var(--ink-2)} ol.steps li{margin-bottom:8px}
+.aid{border:1px solid var(--rule-2);border-radius:3px;padding:18px 22px;background:var(--bg-3);max-width:760px}
+.aid h3{margin-top:0}
+@media print{.svgwrap{background:#fff}.aid,pre{background:#f4f6f7}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <p class="kick">Luis Antonio Santiago-Ramirez &middot; Springfield, Massachusetts</p>
+    <h1>Every closed work order should match an edit in GIS</h1>
+    <p class="sub">Work samples for a business systems role: a requirements document, a test plan, the SQL that runs the tests, a vendor data-exchange procedure and a one-page job aid, all written around one problem most utilities live with.</p>
+    <div class="links">
+      <a href="https://github.com/SantRamLAnt/security-labs/tree/main/ba" target="_blank" rel="noopener">SQL and test data on GitHub</a>
+      <a href="flood.html">Flood-risk pipeline</a>
+      <a href="engineering.html">Engineering projects</a>
+      <a href="https://www.linkedin.com/in/luis-antonio-santiago-ramirez" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+    <div class="honest">
+      <span class="lbl">What this is, and what is real</span>
+      <p>These are samples I wrote in December 2026 for this portfolio. The problem comes from my own work: at the Springfield Water and Sewer Commission I tied GIS edits to Vueworks work orders and ran a monthly data exchange with Kleinfelder, an engineering consultancy. The utility, the tables and every record below are <b>invented</b>. No employer document, schema or data is used.</p>
+      <p>The test results are real: a script builds the synthetic database from a fixed seed, plants known defects, runs the SQL and fails if any check finds the wrong number. Built with an AI coding assistant, like everything on this site.</p>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="problem" class="project">
+  <div class="wrap">
+    <p class="eyebrow"><span class="n">1</span> &middot; The problem</p>
+    <h2>Two systems, one asset, and nothing checking that they agree</h2>
+    <p>A crew replaces a hydrant. The work order closes in the work management system. Someone in GIS is supposed to retire the old hydrant and add the new one. When that edit doesn&#8217;t happen, or happens a month late, the map is wrong for everyone downstream: dispatch, the next crew, the capital plan and any regulator who asks for an inventory.</p>
+    <div class="svgwrap" role="img" aria-label="Process map. Before: work order closes, GIS edit depends on someone noticing, mismatches found by accident. After: closed work orders feed a weekly reconciliation report, GIS fixes items, report shows zero open mismatches.">
+      <svg viewBox="0 0 900 250" xmlns="http://www.w3.org/2000/svg">
+        <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5E6B71"/></marker></defs>
+        <text x="10" y="22" class="lbl">BEFORE</text>
+        <rect x="10" y="34" width="190" height="56" rx="3" class="box"/><text x="22" y="58">Crew closes work order</text><text x="22" y="77">in work management</text>
+        <rect x="250" y="34" width="190" height="56" rx="3" class="box"/><text x="262" y="58">GIS edit happens if</text><text x="262" y="77">someone remembers</text>
+        <rect x="490" y="34" width="190" height="56" rx="3" class="box bad"/><text x="502" y="58">Mismatch found later,</text><text x="502" y="77">usually by accident</text>
+        <path d="M200,62 L246,62" class="arr"/><path d="M440,62 L486,62" class="arr"/>
+        <text x="10" y="142" class="lbl">AFTER</text>
+        <rect x="10" y="154" width="190" height="56" rx="3" class="box"/><text x="22" y="178">Crew closes work order</text><text x="22" y="197">(no change for the crew)</text>
+        <rect x="250" y="154" width="190" height="56" rx="3" class="box good"/><text x="262" y="178">Weekly reconciliation</text><text x="262" y="197">report runs the checks</text>
+        <rect x="490" y="154" width="190" height="56" rx="3" class="box"/><text x="502" y="178">GIS works the list,</text><text x="502" y="197">tagged with the WO number</text>
+        <rect x="730" y="154" width="160" height="56" rx="3" class="box good"/><text x="742" y="178">Report shows zero</text><text x="742" y="197">open mismatches</text>
+        <path d="M200,182 L246,182" class="arr"/><path d="M440,182 L486,182" class="arr"/><path d="M680,182 L726,182" class="arr"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section id="requirements">
+  <div class="wrap">
+    <p class="eyebrow"><span class="n">2</span> &middot; Requirements</p>
+    <h2>Requirements document</h2>
+    <p><strong>Goal.</strong> Every closed work order that installs, replaces or retires an asset has a matching GIS edit within 10 days, and anyone can see which ones don&#8217;t. <strong>Users:</strong> GIS editors, work management administrators, operations supervisors. <strong>Out of scope:</strong> changing how crews close work orders, and any automatic edit to GIS. A person still makes every edit.</p>
+    <div class="tablewrap">
+      <table>
+        <tr><th>ID</th><th>Requirement</th><th>Acceptance criteria</th></tr>
+        <tr><td class="k">FR-1</td><td>Each closed install, replace or retire work order has a GIS edit tagged with its work order number.</td><td>The report lists every closed work order of those types with no tagged edit, and no others.</td></tr>
+        <tr><td class="k">FR-2</td><td>The GIS edit lands within 10 days of the work order closing.</td><td>The report lists every edit more than 10 days after closing, with the number of days.</td></tr>
+        <tr><td class="k">FR-3</td><td>A retired asset traces back to a closed retire or replace work order.</td><td>The report lists every retired asset with no such work order.</td></tr>
+        <tr><td class="k">FR-4</td><td>Every work order points at an asset that exists in GIS.</td><td>The report lists every work order whose asset ID is not in GIS.</td></tr>
+        <tr><td class="k">FR-5</td><td>Service line inventory by material, for regulatory reporting.</td><td>Counts and shares by material for active services, including &#8220;unknown&#8221; as its own row.</td></tr>
+        <tr><td class="k">NFR-1</td><td>The checks are read-only.</td><td>The report runs under an account with read access only and changes no record in either system.</td></tr>
+        <tr><td class="k">NFR-2</td><td>Changes to the checks go through change management.</td><td>A new or changed check is tested against the seeded test data before it reaches production.</td></tr>
+      </table>
+    </div>
+    <p><strong>Open questions I&#8217;d take to the business:</strong> Is 10 days the right threshold, or should it differ by asset type? Should repair work orders that change an attribute, such as a valve&#8217;s turn count, count as edits? Who owns an item on the list when the field record itself is wrong?</p>
+  </div>
+</section>
+
+<section id="testplan" class="project">
+  <div class="wrap">
+    <p class="eyebrow"><span class="n">3</span> &middot; Test plan and results</p>
+    <h2>Each requirement gets a test with a known answer</h2>
+    <p>The test data is a synthetic utility: 2,000 assets, 402 work orders and 297 tagged GIS edits, generated from a fixed seed. Before running anything I planted a known number of defects for each requirement, so a check that returns the wrong count fails the run. That tests the queries as much as the data.</p>
+    <div class="tablewrap">
+      <table>
+        <tr><th>Test</th><th>Covers</th><th>Planted</th><th>Found</th><th>Result</th></tr>
+        <tr><td class="k">TC-01</td><td>Closed work order, no GIS edit</td><td class="num">7</td><td class="num">7</td><td><span class="pass">PASS</span></td></tr>
+        <tr><td class="k">TC-02</td><td>GIS edit more than 10 days late (worst: 30 days)</td><td class="num">4</td><td class="num">4</td><td><span class="pass">PASS</span></td></tr>
+        <tr><td class="k">TC-03</td><td>Retired asset with no retire or replace work order</td><td class="num">3</td><td class="num">3</td><td><span class="pass">PASS</span></td></tr>
+        <tr><td class="k">TC-04</td><td>Work order pointing at an asset not in GIS</td><td class="num">2</td><td class="num">2</td><td><span class="pass">PASS</span></td></tr>
+        <tr><td class="k">TC-05</td><td>Service material report: 5 materials, with &#8220;unknown&#8221; as its own row</td><td class="num">n/a</td><td class="num">5 rows</td><td><span class="pass">PASS</span></td></tr>
+      </table>
+    </div>
+    <p>The material report on the test data: plastic 222 (21.5%), galvanized 218 (21.1%), lead 206 (20.0%), copper 198 (19.2%) and unknown 187 (18.1%). The shares are random by design and say nothing about a real system.</p>
+    <p>The first check, as it runs:</p>
+<pre>SELECT w.wo_id, w.asset_id, w.wo_type, w.closed_date
+FROM work_orders w
+LEFT JOIN asset_edits e ON e.wo_id = w.wo_id
+WHERE w.status = 'closed'
+  AND w.wo_type IN ('install', 'replace', 'retire')
+  AND e.wo_id IS NULL
+ORDER BY w.closed_date;</pre>
+    <p>All five checks are in <a href="https://github.com/SantRamLAnt/security-labs/blob/main/ba/checks.sql" target="_blank" rel="noopener">checks.sql</a>, run by <a href="https://github.com/SantRamLAnt/security-labs/blob/main/ba/run_checks.py" target="_blank" rel="noopener">run_checks.py</a>. They&#8217;re tested on SQLite. On SQL Server one date function changes (<code>DATEDIFF</code> instead of <code>julianday</code>), and I haven&#8217;t run them there.</p>
+  </div>
+</section>
+
+<section id="vendor">
+  <div class="wrap">
+    <p class="eyebrow"><span class="n">4</span> &middot; Vendor data exchange</p>
+    <h2>A monthly exchange with an outside engineering firm</h2>
+    <p>At the commission I sent Kleinfelder a replica of the sewer dataset every month through SharePoint, and made the edits from their redline plans in ArcGIS Pro. This is the procedure I&#8217;d write for that exchange today. The first three steps are what I did; the rest are how I&#8217;d make it hold up when someone else runs it.</p>
+    <ol class="steps">
+      <li><strong>Export the replica</strong> of the sewer dataset on a fixed day each month, after that month&#8217;s maintenance window closes.</li>
+      <li><strong>Deliver it</strong> through the shared SharePoint folder, named with the dataset and the export date.</li>
+      <li><strong>Receive redlines</strong> from the consultant and make each edit in ArcGIS Pro, against the current dataset, not the replica.</li>
+      <li><strong>Log each delivery:</strong> date, feature counts per layer and who received it, so either side can tell which version a design was drawn on.</li>
+      <li><strong>Check counts before sending:</strong> if a layer&#8217;s feature count changed by more than expected since last month, find out why before it leaves the building.</li>
+      <li><strong>Close each redline</strong> with a reply naming what was edited and what wasn&#8217;t, with the reason.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="jobaid" class="project">
+  <div class="wrap">
+    <p class="eyebrow"><span class="n">5</span> &middot; Training material</p>
+    <h2>One-page job aid for GIS editors</h2>
+    <div class="aid">
+      <h3>Working the weekly reconciliation report</h3>
+      <ol class="steps">
+        <li>Open the report and sort by check, then by date. Work the oldest items first.</li>
+        <li><strong>Closed, no GIS edit:</strong> open the work order, make the edit, and tag it with the work order number.</li>
+        <li><strong>Edit late:</strong> nothing to fix. Note the reason if you know it; the trend matters more than the item.</li>
+        <li><strong>Retired, no work order:</strong> don&#8217;t restore the asset. Ask the supervisor named on the last work order whether it was really removed.</li>
+        <li><strong>Unknown asset:</strong> check for a typo in the asset ID first, then whether the asset was never drawn.</li>
+        <li>If an item can&#8217;t be fixed in 15 minutes, leave a note on it and move on. The list should get shorter every week.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="related">
+  <div class="wrap">
+    <p class="eyebrow"><span class="n">6</span> &middot; Related work</p>
+    <h2>Where the same habits show up</h2>
+    <ul>
+      <li><a href="flood.html">Flood-risk screening pipeline</a>: public FEMA data checked three ways (GeoPandas, PostGIS, ArcGIS Pro) to the same count, with nine automated tests.</li>
+      <li><a href="engineering.html">Engineering projects</a>: a 13.8 kV feeder modeled as an incidence matrix, and a three-bus power flow solved by Newton-Raphson and checked against Gauss-Seidel.</li>
+      <li><a href="./">Security portfolio</a>: infrastructure in Terraform, and a pipeline with five required checks before any change merges.</li>
+    </ul>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><p>Luis Antonio Santiago-Ramirez &middot; <a href="mailto:lasrsecond@gmail.com">lasrsecond@gmail.com</a> &middot; <a href="https://www.linkedin.com/in/luis-antonio-santiago-ramirez" target="_blank" rel="noopener">LinkedIn</a> &middot; <a href="https://github.com/SantRamLAnt" target="_blank" rel="noopener">github.com/SantRamLAnt</a></p><p>Synthetic data only. Built with an AI coding assistant.</p></div></footer>
+</body>
+</html>
