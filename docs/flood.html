@@ -142,7 +142,7 @@ section.project h2{font-size:clamp(28px,4.2vw,42px)}
     <p>Mains are flagged more often than points because a line only has to cross the floodplain somewhere along its length. Because the locations are synthetic, the percentages show how the method behaves and say nothing about a real system. On a real utility&#8217;s assets the same run would be the first screen of a resilience study.</p>
     <figure>
       <a href="img/flood/pro-map.jpg" target="_blank" rel="noopener"><img src="img/flood/pro-map.jpg" alt="ArcGIS Pro map of Hampden County: FEMA zones A and AE in blue along the Connecticut, Westfield, Chicopee and Quaboag rivers, synthetic hydrants and valves as dots, and assets in the floodplain in red" loading="lazy"></a>
-      <figcaption>The pipeline&#8217;s outputs mapped in ArcGIS Pro 3.8.1: FEMA zones A and AE in blue, synthetic assets in grey, and the ones touching the floodplain in red. Exported from the map view by <code>flood/arcgis/pro_map.py</code>.</figcaption>
+      <figcaption>The pipeline&#8217;s outputs mapped in ArcGIS Pro 3.8.1: FEMA zones A and AE in blue, synthetic assets in gray, and the ones touching the floodplain in red. Exported from the map view by <code>flood/arcgis/pro_map.py</code>.</figcaption>
     </figure>
     <p>Pro opened the outputs through a GeoPackage (<code>flood/arcgis/to_gpkg.py</code>), and its own cursor over the layers counted 40 of 300 mains and 68 of 1,500 hydrants and valves in the floodplain. That&#8217;s the same answer as GeoPandas and PostGIS, from a third tool.</p>
     <figure>
@@ -161,7 +161,7 @@ section.project h2{font-size:clamp(28px,4.2vw,42px)}
         <tr><th>Stage</th><th>Tool</th><th>What it checks</th></tr>
         <tr><td class="k">Ingest</td><td>ArcGIS REST, object IDs fetched in chunks</td><td>All 2,084 listed features arrive, or the run stops. Source, query and time recorded.</td></tr>
         <tr><td class="k">Repair</td><td>GeoPandas, Shapely <code>make_valid</code></td><td>5 invalid in, 0 out, 2,084 rows before and after</td></tr>
-        <tr><td class="k">Reproject</td><td>EPSG:4269 to EPSG:26986 (NAD83 / Massachusetts Mainland, metres)</td><td>Input must really be degrees; output CRS asserted</td></tr>
+        <tr><td class="k">Reproject</td><td>EPSG:4269 to EPSG:26986 (NAD83 / Massachusetts Mainland, meters)</td><td>Input must really be degrees; output CRS asserted</td></tr>
         <tr><td class="k">Screen</td><td><code>geopandas.sjoin</code></td><td>Same counts on every run for the fixed seed</td></tr>
         <tr><td class="k">Repeat in SQL</td><td>PostGIS 3.4, GiST indexes, <code>ST_Intersects</code></td><td>35, 33 and 40 again, SRID 26986, index used, or the run fails</td></tr>
         <tr><td class="k">Raster</td><td>Rasterio, rio-cogeo</td><td>7,780 &#215; 3,854 Cloud Optimized GeoTIFF at 10 m, 512 &#215; 512 tiles, overviews at 2, 4 and 8, passes <code>rio-cogeo validate</code></td></tr>
@@ -182,7 +182,7 @@ section.project h2{font-size:clamp(28px,4.2vw,42px)}
   <div class="wrap">
     <p class="eyebrow"><span class="n">Tests</span></p>
     <h2>Nine tests, including two that make it fail on purpose</h2>
-    <p>The tests run offline in the container on a small made-up flood layer, before the pipeline touches FEMA&#8217;s service. Two are deliberate breaks. A layer in projected metres but labelled as NAD83 degrees would reproject into nonsense without an error, so the pipeline checks the numbers and refuses it. And a plain striped GeoTIFF has to fail the COG check, because a renamed TIFF is not a COG.</p>
+    <p>The tests run offline in the container on a small made-up flood layer, before the pipeline touches FEMA&#8217;s service. Two are deliberate breaks. A layer in projected meters but labeled as NAD83 degrees would reproject into nonsense without an error, so the pipeline checks the numbers and refuses it. And a plain striped GeoTIFF has to fail the COG check, because a renamed TIFF is not a COG.</p>
     <ul>
       <li>Geometry validity before and after repair, with the row count kept</li>
       <li>CRS asserted after reprojection, and wrong-CRS input refused</li>
