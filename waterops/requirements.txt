@@ -1,1 +1,7 @@
+# Pinned. Gate 4 (Trivy) scans this file. wntr 1.5.0 needs six but doesn't declare it.
 wntr==1.5.0
+six==1.17.0
+numpy==2.5.3
+scipy==1.18.1
+pandas==3.0.5
+networkx==3.7
