@@ -1,0 +1,9 @@
+id,months,work,topic,lead_role,done_when,rules
+R1,1-3,"Name an owner and a steward for all five tables, starting with the sensor lookup",Data Governance,Distribution Operations Manager,The inventory has no table without an owner,
+R2,1-3,Visit and correct the six loggers that can't be matched to a hydrant,Reference and Master Data,GIS Analyst,"Q07, Q08, Q09 and Q10 are at 100%",Q07 Q08 Q09 Q10
+R3,1-3,Review the dictionary with each owner and approve it,Metadata Management,GIS Analyst,All 25 fields are approved,
+R4,4-6,"Have the work order system reject an unknown asset ID and a closing date before the opening date, and correct the records already there",Reference and Master Data,Work Management Coordinator,Q05 is at 100% and Q06 is at 99% or better,Q05 Q06
+R5,4-6,Run the 13 rules every week and send each owner the records that failed,Data Quality,GIS Analyst,"Four weekly reports in a row went out, with a name on every failure",
+R6,7-9,"Check each logger file when it arrives for the wrong unit, missing hours and stuck values",Data Integration and Interoperability,Instrument Technician,"Q11, Q12 and Q13 are at 100% for a full month",Q11 Q12 Q13
+R7,10-12,Refresh the dashboard on a schedule and train the operations staff who use it,Data Warehousing and Business Intelligence,Distribution Operations Manager,It ran for a month without a manual refresh,
+R8,10-12,Repeat this assessment and decide which of the five topics left out come next,Data Governance,Engineering Manager,New scores are recorded with their evidence,

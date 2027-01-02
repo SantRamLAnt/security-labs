@@ -1,0 +1,7 @@
+topic,current,target,evidence,to_reach_target
+Data Governance,1,3,"One of the five source tables, the sensor lookup, has no owner. All four rules that test it are below target (Q07 to Q10).",Every table has a named owner and steward who can approve a change
+Data Quality,2,4,13 rules run the same way every time. Four meet their target and nine don't. Nobody is assigned to fix what fails.,Failures go to a named person each week and the trend is reviewed
+Metadata Management,1,3,None of the 25 source fields had a written definition before this pack. One logger reports in kPa while the other 31 report in psi (Q11).,The dictionary is approved by each owner and updated when a field changes
+Reference and Master Data,1,3,"Five work orders and one lookup row use an asset ID that isn't in GIS. Another lookup row points at a retired hydrant (Q06, Q08).",Other systems can only use an asset ID that exists and is active in GIS
+Data Integration and Interoperability,2,3,"A script joins the three sources the same way every time, but 6 of 32 loggers can't be used. Without the match checks, Old Town would be flagged by mistake.","Bad records are caught when data arrives, before the join"
+Data Warehousing and Business Intelligence,2,3,One dashboard answers one question and its numbers match the SQL. Somebody has to refresh it by hand.,It refreshes on a schedule and operations uses it every month
