@@ -33,3 +33,5 @@ jobs:
         run: git diff --exit-code -- waterops/model
       - name: The governance pack agrees with the data
         run: python3 waterops/governance/check.py
+      - name: The larger-mains test gives the committed result
+        run: python3 waterops/what_if.py --check
