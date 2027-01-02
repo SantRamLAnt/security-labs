@@ -28,7 +28,7 @@
               },
               "queryRef": "districts.Districts with both",
               "nativeQueryRef": "Districts with both",
-              "displayName": "districts with both problems"
+              "displayName": "of 8 districts has both problems"
             }
           ]
         }
@@ -111,7 +111,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'districts with both problems'"
+                  "Value": "'of 8 districts has both problems'"
                 }
               }
             }

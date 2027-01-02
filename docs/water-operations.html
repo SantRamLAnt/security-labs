@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Water Operations and Data Governance · Luis Santiago-Ramirez</title>
+<meta name="description" content="A Power BI dashboard that joins GIS assets, work orders and simulated pressure for a made-up water utility, with a data governance pack and a sample scope of work.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<style>
+:root{
+  color-scheme: dark;
+  --bg:#07090A; --bg-2:#0D1114; --bg-3:#12181C;
+  --ink:#E9EEF0; --ink-2:#97A3A8; --ink-3:#5E6B71;
+  --rule:#1A2227; --rule-2:#27333A;
+  --cy:#2FD4C4; --cy-dim:#0E6F67;
+  --red:#E5484D; --amb:#E8A33D; --grn:#3DD68C;
+  --display:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--display);
+  font-size:17px;line-height:1.62;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.wrap{max-width:980px;margin:0 auto;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{text-wrap:balance;margin:0}
+h1{font-weight:700;font-size:clamp(36px,6.4vw,68px);line-height:1.02;letter-spacing:-0.035em}
+h2{font-weight:600;font-size:clamp(25px,3.6vw,36px);line-height:1.12;letter-spacing:-0.025em;margin-bottom:20px}
+h3{font-weight:600;font-size:19px;line-height:1.3;margin:30px 0 10px}
+p{margin:0 0 17px;max-width:68ch;color:var(--ink-2)}
+p strong,li strong{color:var(--ink);font-weight:600}
+ul{padding-left:20px;margin:0 0 17px;max-width:68ch;color:var(--ink-2)}
+li{margin-bottom:6px}
+a{color:var(--cy);text-decoration:none;border-bottom:1px solid rgba(47,212,196,.3)}
+a:hover{border-bottom-color:var(--cy)}
+a:focus-visible{outline:2px solid var(--cy);outline-offset:3px;border-radius:2px}
+code{font-family:var(--mono);font-size:.86em;background:var(--bg-3);border:1px solid var(--rule-2);
+  border-radius:3px;padding:1px 5px;color:var(--ink)}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--cy);margin:0 0 14px}
+.eyebrow .n{color:var(--ink-3)}
+section{padding-block:clamp(48px,7vw,88px);border-top:1px solid var(--rule)}
+.hero{padding-block:clamp(48px,8vw,90px) clamp(34px,5vw,54px)}
+.kick{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-3);margin:0 0 24px}
+.sub{font-size:clamp(18px,2.4vw,22px);line-height:1.45;color:var(--ink-2);max-width:46ch;margin:22px 0 0}
+.links{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:26px;font-family:var(--mono);font-size:13px}
+.honest{border:1px solid var(--rule-2);border-left:3px solid var(--cy);background:var(--bg-3);
+  padding:20px 22px;margin-top:34px;border-radius:3px;max-width:76ch}
+.honest .lbl{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--cy);display:block;margin-bottom:8px;font-weight:700}
+.honest p{margin:0 0 8px;font-size:15.5px;max-width:none}
+.honest p:last-child{margin:0}
+.tablewrap{overflow-x:auto;margin:22px 0 26px;border:1px solid var(--rule);border-radius:3px}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th{text-align:left;font-family:var(--mono);font-size:10px;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--ink-3);background:var(--bg-3);padding:10px 13px;font-weight:500;border-bottom:1px solid var(--rule-2)}
+td{padding:10px 13px;border-bottom:1px solid var(--rule);vertical-align:top;color:var(--ink-2)}
+tr:last-child td{border-bottom:0}
+td.k{color:var(--ink);font-weight:500;white-space:nowrap}
+td.num,th.num{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums}
+.wide table{min-width:640px}
+.matrix{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin:22px 0 10px}
+.mx{border:1px solid var(--rule);border-radius:3px;background:var(--bg-2);padding:14px 14px 10px;overflow-x:auto}
+.mx .cap{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);margin-bottom:10px}
+.mx table{font-family:var(--mono);font-size:12.5px;min-width:0;width:auto}
+.mx th,.mx td{padding:4px 8px;border:0;text-align:center;background:none}
+.mx th{font-size:9.5px;letter-spacing:.04em;color:var(--ink-3)}
+.mx th.row{text-align:right;padding-right:12px}
+.mx td.p{color:var(--grn)} .mx td.m{color:var(--red)} .mx td.z{color:#2c383e}
+.mx .note{font-family:var(--mono);font-size:12px;color:var(--ink-2);margin-top:8px}
+.tag{font-family:var(--mono);font-size:10px;letter-spacing:.08em;padding:3px 8px;border-radius:3px;white-space:nowrap;font-weight:700}
+.tag.done{background:rgba(61,214,140,.12);color:var(--grn);border:1px solid rgba(61,214,140,.3)}
+.tag.now{background:rgba(47,212,196,.10);color:var(--cy);border:1px solid rgba(47,212,196,.32)}
+.tag.next{background:rgba(232,163,61,.12);color:var(--amb);border:1px solid rgba(232,163,61,.3)}
+.src{font-family:var(--mono);font-size:12px;color:var(--ink-3);margin-top:-6px}
+footer{border-top:1px solid var(--rule);padding-block:34px 48px;font-family:var(--mono);font-size:12px;color:var(--ink-3)}
+footer p{color:var(--ink-3);max-width:none;margin:0 0 6px}
+figure{margin:22px 0 26px}
+figure img{display:block;width:100%;height:auto;border:1px solid var(--rule-2);border-radius:3px}
+figure a{border-bottom:0}
+figcaption{font-family:var(--mono);font-size:12px;line-height:1.5;color:var(--ink-3);margin-top:8px;max-width:76ch}
+figcaption a{border-bottom:1px solid rgba(47,212,196,.3)}
+figure.small img{max-width:820px}
+@media (max-width:640px){
+  .wide table{min-width:0}
+  .wide tr:first-child{display:none}
+  .wide tr{display:block;padding:12px 14px;border-bottom:1px solid var(--rule)}
+  .wide tr:last-child{border-bottom:0}
+  .wide td{display:block;border:0;padding:2px 0;text-align:left}
+  .wide td.k{white-space:normal;font-size:15.5px;margin-bottom:4px}
+  .wide td.num::before{content:"Policy denials: ";font-family:var(--display);color:var(--ink-3)}
+}
+@media print{
+  :root{--bg:#fff;--bg-2:#fff;--bg-3:#f4f6f7;--ink:#111;--ink-2:#333;--ink-3:#666;--rule:#ddd;--rule-2:#ccc;--cy:#0b6e66}
+  section{padding-block:22px;break-inside:auto} .hero{padding-block:10px 16px}
+  .mx td.z{color:#bbb}
+}
+.toc{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:8px;font-size:16px}
+.toc .n,.parts .n{font-family:var(--mono);color:var(--cy);margin-right:12px;font-size:13px}
+.toc a,.parts a{border-bottom:0}
+section.project{background:var(--bg-3)}
+section.project h2{font-size:clamp(28px,4.2vw,42px)}
+.parts{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:6px;font-size:15.5px}
+</style>
+<style>
+.svgwrap{margin:22px 0 26px;border:1px solid var(--rule);border-radius:3px;background:var(--bg-2);padding:14px;overflow-x:auto}
+.svgwrap svg{display:block;width:100%;min-width:640px;height:auto}
+.svgwrap text{font-family:var(--display);font-size:13px;fill:var(--ink)}
+.svgwrap .box{fill:var(--bg-3);stroke:var(--rule-2)}
+.svgwrap .bad{stroke:var(--red)} .svgwrap .good{stroke:var(--cy)}
+.svgwrap .arr{stroke:var(--ink-3);stroke-width:1.5;fill:none;marker-end:url(#ah)}
+.svgwrap .lbl{font-family:var(--mono);font-size:11px;fill:var(--ink-3);letter-spacing:.08em}
+pre{font-family:var(--mono);font-size:12.5px;line-height:1.5;background:var(--bg-3);border:1px solid var(--rule-2);border-radius:3px;padding:14px 16px;overflow-x:auto;color:var(--ink);max-width:100%}
+.pass{color:var(--grn);font-family:var(--mono);font-size:12px}
+ol.steps{padding-left:22px;max-width:70ch;color:var(--ink-2)} ol.steps li{margin-bottom:8px}
+.aid{border:1px solid var(--rule-2);border-radius:3px;padding:18px 22px;background:var(--bg-3);max-width:760px}
+.aid h3{margin-top:0}
+@media print{.svgwrap{background:#fff}.aid,pre{background:#f4f6f7}}
+</style>
+<style>
+@media (max-width:640px){.wide td.num::before{content:attr(data-l) ": "} .wide td:empty{display:none}}
+.flow{list-style:none;padding:0;counter-reset:s;display:grid;gap:12px;max-width:76ch}
+.flow li{counter-increment:s;padding-left:38px;position:relative;margin:0}
+.flow li::before{content:counter(s);position:absolute;left:0;top:1px;font-family:var(--mono);color:var(--cy);font-size:14px;border:1px solid var(--rule-2);border-radius:3px;width:24px;height:24px;text-align:center;line-height:22px}
+@media print{figure{break-inside:avoid} tr{break-inside:avoid} h2,h3{break-after:avoid}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <p class="kick">Luis Antonio Santiago-Ramirez &middot; Springfield, Massachusetts</p>
+    <h1>Where do low pressure and repeat work orders overlap?</h1>
+    <p class="sub">Three projects for one made-up water utility: a Power BI dashboard, a data governance pack and a sample scope of work.</p>
+    <div class="links">
+      <a href="files/Cedar-Hollow-Water-Operations.pdf">Dashboard (PDF)</a>
+      <a href="files/Cedar-Hollow-Water-Operations.pbix">Dashboard (.pbix)</a>
+      <a href="files/Cedar-Hollow-Data-Governance-Pack.pdf">Governance pack (PDF)</a>
+      <a href="files/Cedar-Hollow-Sample-Scope-of-Work.pdf">Sample scope (PDF)</a>
+      <a href="https://github.com/SantRamLAnt/security-labs/tree/main/waterops" target="_blank" rel="noopener">Code and data on GitHub</a>
+    </div>
+    <div class="honest">
+      <span class="lbl">What this is, and what is real</span>
+      <p>These are self-directed projects from January 2027, built with an AI coding assistant. The utility, Cedar Hollow, is <b>invented</b>, and so is every asset, work order and logger in it. The pressure is <b>simulated sensor data</b> from EPA’s WNTR package. No employer data is used.</p>
+      <p>I’ve worked with water and sewer GIS and with work orders in Vueworks. I haven’t worked with SCADA or LIMS. At work I’ve used Power BI reports other people built, and this is the first dashboard I’ve built myself.</p>
+      <p>The numbers can be checked. A script rebuilds the data from a fixed seed, plants known mistakes, and fails if the SQL finds a different number of them.</p>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="dashboard" class="project">
+  <div class="wrap">
+    <p class="eyebrow"><span class="n">1</span> &middot; Power BI, SQL and Python</p>
+    <h2>Water operations dashboard</h2>
+    <p><strong>They overlap in one district of eight, Summit Hill.</strong> There, 72.7% of pressure readings are under 35 psi, and six mains had two or more repairs in 2026. Old Town has more repeat repairs, 22 work orders, and its pressure never dropped below 68.9 psi. Those are two different problems and they need different fixes.</p>
+    <figure><a href="img/waterops/dashboard-1.png"><img src="img/waterops/dashboard-1.png" alt="Dashboard page 1. A scatter chart puts Summit Hill alone in the corner with both low pressure and repeat work orders. A table lists the eight districts." width="1600" height="900" loading="lazy"></a><figcaption>Page 1. Summit Hill is the only district past both lines. Ridge Park has low pressure without repeat repairs, and Old Town has repeat repairs at normal pressure.</figcaption></figure>
+    <div class="tablewrap wide "><table><tr><th>District</th><th class=num>Under 35 psi</th><th class=num>Lowest psi</th><th class=num>Repeat work orders</th><th class=num>Per 100 assets</th><th>Result</th></tr>
+<tr><td class="k" data-l="District">Summit Hill</td><td class="num" data-l="Under 35 psi">72.7%</td><td class="num" data-l="Lowest psi">23.6</td><td class="num" data-l="Repeat work orders">16</td><td class="num" data-l="Per 100 assets">31.4</td><td class="" data-l="Result">Both</td></tr>
+<tr><td class="k" data-l="District">Ridge Park</td><td class="num" data-l="Under 35 psi">18.5%</td><td class="num" data-l="Lowest psi">27.8</td><td class="num" data-l="Repeat work orders">0</td><td class="num" data-l="Per 100 assets">0.0</td><td class="" data-l="Result">Low pressure only</td></tr>
+<tr><td class="k" data-l="District">Old Town</td><td class="num" data-l="Under 35 psi">0.0%</td><td class="num" data-l="Lowest psi">68.9</td><td class="num" data-l="Repeat work orders">22</td><td class="num" data-l="Per 100 assets">38.6</td><td class="" data-l="Result">Repeat work only</td></tr>
+<tr><td class="k" data-l="District">Depot</td><td class="num" data-l="Under 35 psi">0.0%</td><td class="num" data-l="Lowest psi">69.5</td><td class="num" data-l="Repeat work orders">2</td><td class="num" data-l="Per 100 assets">3.6</td><td class="" data-l="Result">Neither</td></tr>
+<tr><td class="k" data-l="District">Riverside</td><td class="num" data-l="Under 35 psi">0.0%</td><td class="num" data-l="Lowest psi">82.2</td><td class="num" data-l="Repeat work orders">2</td><td class="num" data-l="Per 100 assets">3.6</td><td class="" data-l="Result">Neither</td></tr>
+<tr><td class="k" data-l="District">Eastfield</td><td class="num" data-l="Under 35 psi">0.0%</td><td class="num" data-l="Lowest psi">58.6</td><td class="num" data-l="Repeat work orders">0</td><td class="num" data-l="Per 100 assets">0.0</td><td class="" data-l="Result">Neither</td></tr>
+<tr><td class="k" data-l="District">Mill Flats</td><td class="num" data-l="Under 35 psi">0.0%</td><td class="num" data-l="Lowest psi">76.1</td><td class="num" data-l="Repeat work orders">0</td><td class="num" data-l="Per 100 assets">0.0</td><td class="" data-l="Result">Neither</td></tr>
+<tr><td class="k" data-l="District">Northgate</td><td class="num" data-l="Under 35 psi">0.0%</td><td class="num" data-l="Lowest psi">66.4</td><td class="num" data-l="Repeat work orders">0</td><td class="num" data-l="Per 100 assets">0.0</td><td class="" data-l="Result">Neither</td></tr>
+</table></div>
+    <p>I used 35 psi because state rules such as <a href="https://regulations.justia.com/states/illinois/title-35/part-604/subpart-n/section-604-1415" target="_blank" rel="noopener">Illinois 35 Ill. Adm. Code 604.1415</a> set it as the normal working minimum. A district counts as low when 10% or more of its readings are under that. Repeat work is high at 10 or more repeat work orders per 100 active assets. Both 10s are my choice, and a real utility would set its own.</p>
+    <p>The overlap shows where to look first. It doesn’t prove that low pressure causes the repairs. The six mains in Summit Hill are also cast iron from 1934 to 1957, on the highest ground in the system.</p>
+    <figure><a href="img/waterops/dashboard-2.png"><img src="img/waterops/dashboard-2.png" alt="Dashboard page 2. A line chart of average pressure by district over two weeks, and a table of the share of readings under 35 psi by hour of day." width="1600" height="900" loading="lazy"></a><figcaption>Page 2. Simulated pressure for September 14 to 27, 2026. The dip on September 22 and 23 is a simulated main break.</figcaption></figure>
+    <figure><a href="img/waterops/dashboard-3.png"><img src="img/waterops/dashboard-3.png" alt="Dashboard page 3. Repeat work orders by district, the mains with the most repairs, and all work orders by month." width="1600" height="900" loading="lazy"></a><figcaption>Page 3. The mains that keep coming back. The list scrolls in Power BI, so the picture shows the first ten.</figcaption></figure>
+
+    <h3>Matching loggers to assets</h3>
+    <p>A pressure logger only knows its own tag. A lookup table says which hydrant it sits on, and that’s what connects a reading to GIS and to the work orders. The table was typed by hand, so every row gets checked before it’s used. 26 of 32 loggers match. These six don’t, and they’re left out of the pressure numbers:</p>
+    <div class="tablewrap wide "><table><tr><th>Logger</th><th>It sits in</th><th>Lookup says</th><th>Problem</th><th>What has to happen</th></tr>
+<tr><td class="k" data-l="Logger">PT-101</td><td class="" data-l="It sits in">Northgate</td><td class="" data-l="Lookup says">nothing</td><td class="" data-l="Problem">No lookup row</td><td class="" data-l="What has to happen">Add the row after a field check</td></tr>
+<tr><td class="k" data-l="Logger">PT-106</td><td class="" data-l="It sits in">Summit Hill</td><td class="" data-l="Lookup says">H-0081</td><td class="" data-l="Problem">Over 100 ft away</td><td class="" data-l="What has to happen">It sits 2,059 ft from that hydrant. Correct the ID</td></tr>
+<tr><td class="k" data-l="Logger">PT-116</td><td class="" data-l="It sits in">Eastfield</td><td class="" data-l="Lookup says">H-0059</td><td class="" data-l="Problem">Asset retired</td><td class="" data-l="What has to happen">The hydrant was retired. Move the logger or the record</td></tr>
+<tr><td class="k" data-l="Logger">PT-118</td><td class="" data-l="It sits in">Riverside</td><td class="" data-l="Lookup says">H-0066</td><td class="" data-l="Problem">Over 100 ft away</td><td class="" data-l="What has to happen">Another logger is already on that hydrant, and this one is 494 ft away</td></tr>
+<tr><td class="k" data-l="Logger">PT-127</td><td class="" data-l="It sits in">Mill Flats</td><td class="" data-l="Lookup says">H-0999</td><td class="" data-l="Problem">Asset not in GIS</td><td class="" data-l="What has to happen">That hydrant ID doesn’t exist. Correct it</td></tr>
+<tr><td class="k" data-l="Logger">PT-130</td><td class="" data-l="It sits in">Depot</td><td class="" data-l="Lookup says">nothing</td><td class="" data-l="Problem">No lookup row</td><td class="" data-l="What has to happen">Add the row after a field check</td></tr>
+</table></div>
+    <p>PT-106 is the one that matters. It sits in Summit Hill, but the lookup puts it on a hydrant in Old Town. Without the distance check, Old Town would show 10.7% of its readings under 35 psi and land on the low pressure list. With the check, it’s 0%.</p>
+    <figure><a href="img/waterops/dashboard-4.png"><img src="img/waterops/dashboard-4.png" alt="Dashboard page 4. Six loggers left out, 9 of 13 quality rules below target, and a chart showing Old Town at 10.7 percent without the checks and 0 percent with them." width="1600" height="900" loading="lazy"></a><figcaption>Page 4. The mismatches and the quality rules are in the dashboard, so the reader can see what was left out.</figcaption></figure>
+
+    <h3>How it was built</h3>
+    <ol class="flow">
+      <li><strong>Simulate the pressure.</strong> A Python script lays out a street grid fed by one reservoir, gives each district a ground elevation, and runs two weeks of hourly demand through WNTR. High ground gets less pressure. That’s why Summit Hill and Ridge Park come out low.</li>
+      <li><strong>Write the source tables.</strong> The same script writes five CSV files and plants known mistakes: missing lookup rows, a wrong hydrant ID, one logger reporting in kPa, and one stuck on the same value.</li>
+      <li><strong>Match and clean in SQL.</strong> The match query gives each logger the first problem that applies, or “Matched”. Another query turns kPa into psi and flags a value that repeats for 24 hours or more.</li>
+      <li><strong>Test the rules.</strong> Thirteen quality rules run on the source tables. Each one has to find exactly the number of mistakes that were planted.</li>
+      <li><strong>Model it in Power BI.</strong> Five tables are joined on district, asset ID and logger tag, and a sixth holds the rule results. Measures written in DAX do the math, and their results match the SQL.</li>
+    </ol>
+    <pre>CASE WHEN l.asset_id IS NULL   THEN 'No lookup row'
+     WHEN a.asset_id IS NULL   THEN 'Asset not in GIS'
+     WHEN a.status &lt;&gt; 'active' THEN 'Asset retired'
+     WHEN (s.x_ft - a.x_ft) * (s.x_ft - a.x_ft)
+        + (s.y_ft - a.y_ft) * (s.y_ft - a.y_ft) &gt; 100 * 100 THEN 'Over 100 ft away'
+     ELSE 'Matched' END AS match_status</pre>
+    <pre>% under 35 psi = DIVIDE([Low readings] + 0, [Good readings])</pre>
+  </div>
+</section>
+
+<section id="governance">
+  <div class="wrap">
+    <p class="eyebrow"><span class="n">2</span> &middot; Data governance</p>
+    <h2>Data governance pack for the same utility</h2>
+    <p>The dashboard only works if somebody looks after the tables behind it. This pack says what data there is, who owns it, what each field means, how good it is, and what to fix first. The <a href="files/Cedar-Hollow-Data-Governance-Pack.pdf">full pack is a PDF</a>.</p>
+
+    <h3>Data inventory</h3>
+    <p>Five source tables. The roles are invented. The sensor lookup has no owner, and it’s the table that nearly gave the wrong answer.</p>
+    <div class="tablewrap wide "><table><tr><th>Table</th><th>What it holds</th><th>Comes from</th><th class=num>Records</th><th>Owner</th><th>Steward</th></tr>
+<tr><td class="k" data-l="Table">gis_assets</td><td class="" data-l="What it holds">Water mains, valves and hydrants: type, material, size, install year, status and location</td><td class="" data-l="Comes from">GIS</td><td class="num" data-l="Records">439</td><td class="" data-l="Owner">Engineering Manager</td><td class="" data-l="Steward">GIS Analyst</td></tr>
+<tr><td class="k" data-l="Table">work_orders</td><td class="" data-l="What it holds">Every job opened in 2026, with the asset it was for</td><td class="" data-l="Comes from">Work order system</td><td class="num" data-l="Records">358</td><td class="" data-l="Owner">Distribution Operations Manager</td><td class="" data-l="Steward">Work Management Coordinator</td></tr>
+<tr><td class="k" data-l="Table">sensors</td><td class="" data-l="What it holds">The 32 pressure loggers, where each one sits and the unit it reports in</td><td class="" data-l="Comes from">Logger register, a spreadsheet</td><td class="num" data-l="Records">32</td><td class="" data-l="Owner">Distribution Operations Manager</td><td class="" data-l="Steward">Instrument Technician</td></tr>
+<tr><td class="k" data-l="Table">sensor_readings</td><td class="" data-l="What it holds">Simulated hourly pressure for September 14 to 27, 2026</td><td class="" data-l="Comes from">Logger export</td><td class="num" data-l="Records">10,680</td><td class="" data-l="Owner">Distribution Operations Manager</td><td class="" data-l="Steward">Instrument Technician</td></tr>
+<tr><td class="k" data-l="Table">sensor_asset_lookup</td><td class="" data-l="What it holds">Which hydrant each logger is mounted on</td><td class="" data-l="Comes from">Typed by hand</td><td class="num" data-l="Records">30</td><td class="" data-l="Owner">None</td><td class="" data-l="Steward">None</td></tr>
+</table></div>
+
+    <h3>Data dictionary</h3>
+    <p>All 25 source fields are defined in the PDF and in <a href="https://github.com/SantRamLAnt/security-labs/tree/main/waterops/governance" target="_blank" rel="noopener">a CSV file</a>. These five matter most:</p>
+    <div class="tablewrap wide "><table><tr><th>Table and field</th><th>Meaning</th><th>Allowed values</th><th>Rules</th></tr>
+<tr><td class="k" data-l="Table and field">gis_assets.asset_id</td><td class="" data-l="Meaning">The ID every other system uses for this asset</td><td class="" data-l="Allowed values">H, M or V, a dash and four digits</td><td class="" data-l="Rules">Q03 Q06 Q08</td></tr>
+<tr><td class="k" data-l="Table and field">work_orders.asset_id</td><td class="" data-l="Meaning">Asset the work was done on</td><td class="" data-l="Allowed values">Must exist in gis_assets</td><td class="" data-l="Rules">Q06</td></tr>
+<tr><td class="k" data-l="Table and field">sensors.unit</td><td class="" data-l="Meaning">Unit the logger reports in</td><td class="" data-l="Allowed values">psi</td><td class="" data-l="Rules">Q11</td></tr>
+<tr><td class="k" data-l="Table and field">sensor_readings.value</td><td class="" data-l="Meaning">Pressure, in the unit listed for the logger</td><td class="" data-l="Allowed values">Zero or more</td><td class="" data-l="Rules">Q13</td></tr>
+<tr><td class="k" data-l="Table and field">sensor_asset_lookup.asset_id</td><td class="" data-l="Meaning">Hydrant the logger is mounted on</td><td class="" data-l="Allowed values">An active hydrant within 100 ft, used once</td><td class="" data-l="Rules">Q08 Q09 Q10</td></tr>
+</table></div>
+
+    <h3>Quality rules and results</h3>
+    <p>Four of 13 rules meet their target and nine don’t.</p>
+    <div class="tablewrap wide "><table><tr><th>Rule</th><th>What it checks</th><th>Kind</th><th class=num>Checked</th><th class=num>Failed</th><th class=num>Pass</th><th class=num>Target</th><th>Result</th></tr>
+<tr><td class="k" data-l="Rule">Q01</td><td class="" data-l="What it checks">Every water main has a known material</td><td class="" data-l="Kind">Completeness</td><td class="num" data-l="Checked">232</td><td class="num" data-l="Failed">9</td><td class="num" data-l="Pass">96.1%</td><td class="num" data-l="Target">95%</td><td class="" data-l="Result"><span class="tag done">Meets target</span></td></tr>
+<tr><td class="k" data-l="Rule">Q02</td><td class="" data-l="What it checks">Every asset has an install year</td><td class="" data-l="Kind">Completeness</td><td class="num" data-l="Checked">439</td><td class="num" data-l="Failed">6</td><td class="num" data-l="Pass">98.6%</td><td class="num" data-l="Target">95%</td><td class="" data-l="Result"><span class="tag done">Meets target</span></td></tr>
+<tr><td class="k" data-l="Rule">Q03</td><td class="" data-l="What it checks">An asset ID is used once</td><td class="" data-l="Kind">Uniqueness</td><td class="num" data-l="Checked">439</td><td class="num" data-l="Failed">0</td><td class="num" data-l="Pass">100.0%</td><td class="num" data-l="Target">100%</td><td class="" data-l="Result"><span class="tag done">Meets target</span></td></tr>
+<tr><td class="k" data-l="Rule">Q04</td><td class="" data-l="What it checks">A work order number is used once</td><td class="" data-l="Kind">Uniqueness</td><td class="num" data-l="Checked">358</td><td class="num" data-l="Failed">0</td><td class="num" data-l="Pass">100.0%</td><td class="num" data-l="Target">100%</td><td class="" data-l="Result"><span class="tag done">Meets target</span></td></tr>
+<tr><td class="k" data-l="Rule">Q05</td><td class="" data-l="What it checks">A work order closes on or after the day it opens</td><td class="" data-l="Kind">Validity</td><td class="num" data-l="Checked">358</td><td class="num" data-l="Failed">4</td><td class="num" data-l="Pass">98.9%</td><td class="num" data-l="Target">100%</td><td class="" data-l="Result"><span class="tag next">Below target</span></td></tr>
+<tr><td class="k" data-l="Rule">Q06</td><td class="" data-l="What it checks">Every work order points at an asset that is in GIS</td><td class="" data-l="Kind">Consistency</td><td class="num" data-l="Checked">358</td><td class="num" data-l="Failed">5</td><td class="num" data-l="Pass">98.6%</td><td class="num" data-l="Target">99%</td><td class="" data-l="Result"><span class="tag next">Below target</span></td></tr>
+<tr><td class="k" data-l="Rule">Q07</td><td class="" data-l="What it checks">Every logger has a row in the lookup table</td><td class="" data-l="Kind">Completeness</td><td class="num" data-l="Checked">32</td><td class="num" data-l="Failed">2</td><td class="num" data-l="Pass">93.8%</td><td class="num" data-l="Target">100%</td><td class="" data-l="Result"><span class="tag next">Below target</span></td></tr>
+<tr><td class="k" data-l="Rule">Q08</td><td class="" data-l="What it checks">Every lookup row points at an active asset in GIS</td><td class="" data-l="Kind">Consistency</td><td class="num" data-l="Checked">30</td><td class="num" data-l="Failed">2</td><td class="num" data-l="Pass">93.3%</td><td class="num" data-l="Target">100%</td><td class="" data-l="Result"><span class="tag next">Below target</span></td></tr>
+<tr><td class="k" data-l="Rule">Q09</td><td class="" data-l="What it checks">A logger is within 100 ft of the hydrant it is matched to</td><td class="" data-l="Kind">Accuracy</td><td class="num" data-l="Checked">29</td><td class="num" data-l="Failed">2</td><td class="num" data-l="Pass">93.1%</td><td class="num" data-l="Target">100%</td><td class="" data-l="Result"><span class="tag next">Below target</span></td></tr>
+<tr><td class="k" data-l="Rule">Q10</td><td class="" data-l="What it checks">A hydrant carries one logger</td><td class="" data-l="Kind">Uniqueness</td><td class="num" data-l="Checked">29</td><td class="num" data-l="Failed">1</td><td class="num" data-l="Pass">96.6%</td><td class="num" data-l="Target">100%</td><td class="" data-l="Result"><span class="tag next">Below target</span></td></tr>
+<tr><td class="k" data-l="Rule">Q11</td><td class="" data-l="What it checks">Every logger reports in psi</td><td class="" data-l="Kind">Validity</td><td class="num" data-l="Checked">32</td><td class="num" data-l="Failed">1</td><td class="num" data-l="Pass">96.9%</td><td class="num" data-l="Target">100%</td><td class="" data-l="Result"><span class="tag next">Below target</span></td></tr>
+<tr><td class="k" data-l="Rule">Q12</td><td class="" data-l="What it checks">Every logger reported all 336 hours</td><td class="" data-l="Kind">Completeness</td><td class="num" data-l="Checked">32</td><td class="num" data-l="Failed">1</td><td class="num" data-l="Pass">96.9%</td><td class="num" data-l="Target">100%</td><td class="" data-l="Result"><span class="tag next">Below target</span></td></tr>
+<tr><td class="k" data-l="Rule">Q13</td><td class="" data-l="What it checks">No logger repeats one value for 24 hours or more</td><td class="" data-l="Kind">Validity</td><td class="num" data-l="Checked">32</td><td class="num" data-l="Failed">1</td><td class="num" data-l="Pass">96.9%</td><td class="num" data-l="Target">100%</td><td class="" data-l="Result"><span class="tag next">Below target</span></td></tr>
+</table></div>
+
+    <h3>Maturity assessment</h3>
+    <p>The scale is mine: 1 depends on who is there that day, 2 is done the same way each time, 3 is written down and owned, and 4 is measured against a target. Each score needs evidence from the data.</p>
+    <div class="tablewrap wide "><table><tr><th>Topic</th><th class=num>Now</th><th class=num>Target</th><th>Evidence</th><th>To reach the target</th></tr>
+<tr><td class="k" data-l="Topic">Data Governance</td><td class="num" data-l="Now">1</td><td class="num" data-l="Target">3</td><td class="" data-l="Evidence">One of the five source tables, the sensor lookup, has no owner. All four rules that test it are below target (Q07 to Q10).</td><td class="" data-l="To reach the target">Every table has a named owner and steward who can approve a change</td></tr>
+<tr><td class="k" data-l="Topic">Data Quality</td><td class="num" data-l="Now">2</td><td class="num" data-l="Target">4</td><td class="" data-l="Evidence">13 rules run the same way every time. Four meet their target and nine don’t. Nobody is assigned to fix what fails.</td><td class="" data-l="To reach the target">Failures go to a named person each week and the trend is reviewed</td></tr>
+<tr><td class="k" data-l="Topic">Metadata Management</td><td class="num" data-l="Now">1</td><td class="num" data-l="Target">3</td><td class="" data-l="Evidence">None of the 25 source fields had a written definition before this pack. One logger reports in kPa while the other 31 report in psi (Q11).</td><td class="" data-l="To reach the target">The dictionary is approved by each owner and updated when a field changes</td></tr>
+<tr><td class="k" data-l="Topic">Reference and Master Data</td><td class="num" data-l="Now">1</td><td class="num" data-l="Target">3</td><td class="" data-l="Evidence">Five work orders and one lookup row use an asset ID that isn’t in GIS. Another lookup row points at a retired hydrant (Q06, Q08).</td><td class="" data-l="To reach the target">Other systems can only use an asset ID that exists and is active in GIS</td></tr>
+<tr><td class="k" data-l="Topic">Data Integration and Interoperability</td><td class="num" data-l="Now">2</td><td class="num" data-l="Target">3</td><td class="" data-l="Evidence">A script joins the three sources the same way every time, but 6 of 32 loggers can’t be used. Without the match checks, Old Town would be flagged by mistake.</td><td class="" data-l="To reach the target">Bad records are caught when data arrives, before the join</td></tr>
+<tr><td class="k" data-l="Topic">Data Warehousing and Business Intelligence</td><td class="num" data-l="Now">2</td><td class="num" data-l="Target">3</td><td class="" data-l="Evidence">One dashboard answers one question and its numbers match the SQL. Somebody has to refresh it by hand.</td><td class="" data-l="To reach the target">It refreshes on a schedule and operations uses it every month</td></tr>
+</table></div>
+    <p>The topic names are knowledge areas from the DAMA-DMBOK. I used the names only, and I haven’t studied the book yet. I left out five topics because this data gives no evidence for them: architecture, modeling and design, storage and operations, security, and documents and content.</p>
+
+    <h3>12-month roadmap</h3>
+    <p>The lookup table comes first because it’s small, it has no owner, and it can change the answer. Every rule below target has a place in the plan.</p>
+    <div class="tablewrap wide "><table><tr><th>Months</th><th>Work</th><th>Led by</th><th>Done when</th></tr>
+<tr><td class="k" data-l="Months">1 to 3</td><td class="" data-l="Work">Name an owner and a steward for all five tables, starting with the sensor lookup</td><td class="" data-l="Led by">Distribution Operations Manager</td><td class="" data-l="Done when">The inventory has no table without an owner</td></tr>
+<tr><td class="k" data-l="Months">1 to 3</td><td class="" data-l="Work">Visit and correct the six loggers that can’t be matched to a hydrant</td><td class="" data-l="Led by">GIS Analyst</td><td class="" data-l="Done when">Q07, Q08, Q09 and Q10 are at 100%</td></tr>
+<tr><td class="k" data-l="Months">1 to 3</td><td class="" data-l="Work">Review the dictionary with each owner and approve it</td><td class="" data-l="Led by">GIS Analyst</td><td class="" data-l="Done when">All 25 fields are approved</td></tr>
+<tr><td class="k" data-l="Months">4 to 6</td><td class="" data-l="Work">Have the work order system reject an unknown asset ID and a closing date before the opening date, and correct the records already there</td><td class="" data-l="Led by">Work Management Coordinator</td><td class="" data-l="Done when">Q05 is at 100% and Q06 is at 99% or better</td></tr>
+<tr><td class="k" data-l="Months">4 to 6</td><td class="" data-l="Work">Run the 13 rules every week and send each owner the records that failed</td><td class="" data-l="Led by">GIS Analyst</td><td class="" data-l="Done when">Four weekly reports in a row went out, with a name on every failure</td></tr>
+<tr><td class="k" data-l="Months">7 to 9</td><td class="" data-l="Work">Check each logger file when it arrives for the wrong unit, missing hours and stuck values</td><td class="" data-l="Led by">Instrument Technician</td><td class="" data-l="Done when">Q11, Q12 and Q13 are at 100% for a full month</td></tr>
+<tr><td class="k" data-l="Months">10 to 12</td><td class="" data-l="Work">Refresh the dashboard on a schedule and train the operations staff who use it</td><td class="" data-l="Led by">Distribution Operations Manager</td><td class="" data-l="Done when">It ran for a month without a manual refresh</td></tr>
+<tr><td class="k" data-l="Months">10 to 12</td><td class="" data-l="Work">Repeat this assessment and decide which of the five topics left out come next</td><td class="" data-l="Led by">Engineering Manager</td><td class="" data-l="Done when">New scores are recorded with their evidence</td></tr>
+</table></div>
+  </div>
+</section>
+
+<section id="scope" class="project">
+  <div class="wrap">
+    <p class="eyebrow"><span class="n">3</span> &middot; Sample, no real client</p>
+    <h2>Sample scope of work</h2>
+    <p>Two pages that turn the roadmap into tasks, deliverables, a schedule and hours. <strong>This is a sample. There is no client, and nobody asked for it.</strong> I haven’t written a scope or a project budget at work, so the hours are my own estimates and the PDF shows how I got each one.</p>
+    <div class="tablewrap wide "><table><tr><th>Task</th><th>Months</th><th>Deliverable</th><th class=num>Hours</th></tr>
+<tr><td class="k" data-l="Task">1. Project management</td><td class="" data-l="Months">1 to 12</td><td class="" data-l="Deliverable">Monthly status note and updated schedule</td><td class="num" data-l="Hours">48</td></tr>
+<tr><td class="k" data-l="Task">2. Owners and data dictionary</td><td class="" data-l="Months">1 to 3</td><td class="" data-l="Deliverable">Signed inventory and approved dictionary</td><td class="num" data-l="Hours">40</td></tr>
+<tr><td class="k" data-l="Task">3. Logger lookup corrections</td><td class="" data-l="Months">2 to 3</td><td class="" data-l="Deliverable">Corrected lookup table and rule results</td><td class="num" data-l="Hours">18</td></tr>
+<tr><td class="k" data-l="Task">4. Work order checks</td><td class="" data-l="Months">4 to 6</td><td class="" data-l="Deliverable">Two checks in the work order system and corrected records</td><td class="num" data-l="Hours">65</td></tr>
+<tr><td class="k" data-l="Task">5. Weekly quality report</td><td class="" data-l="Months">4 to 6</td><td class="" data-l="Deliverable">Scheduled report and the first four issues</td><td class="num" data-l="Hours">42</td></tr>
+<tr><td class="k" data-l="Task">6. Logger file checks</td><td class="" data-l="Months">7 to 9</td><td class="" data-l="Deliverable">Three checks that run when a file arrives</td><td class="num" data-l="Hours">50</td></tr>
+<tr><td class="k" data-l="Task">7. Dashboard and training</td><td class="" data-l="Months">10 to 11</td><td class="" data-l="Deliverable">Scheduled dashboard, a user guide and two training sessions</td><td class="num" data-l="Hours">42</td></tr>
+<tr><td class="k" data-l="Task">8. Second assessment and closeout</td><td class="" data-l="Months">12</td><td class="" data-l="Deliverable">Updated scores and a final report</td><td class="num" data-l="Hours">36</td></tr>
+<tr><td class="k" data-l="Task">Total</td><td class="" data-l="Months">1 to 12</td><td class="" data-l="Deliverable"></td><td class="num" data-l="Hours">341</td></tr>
+</table></div>
+    <p><a href="files/Cedar-Hollow-Sample-Scope-of-Work.pdf">Read the sample scope (PDF, two pages)</a></p>
+  </div>
+</section>
+
+<section id="related">
+  <div class="wrap">
+    <p class="eyebrow"><span class="n">4</span> &middot; Related work</p>
+    <h2>Other samples</h2>
+    <ul>
+      <li><a href="business-analysis.html">Business analysis samples</a>: a requirements document, a test plan and SQL checks that compare GIS edits with closed work orders, plus the vendor data exchange procedure.</li>
+      <li><a href="flood.html">Flood-risk screening pipeline</a>: public FEMA flood zones and synthetic water assets, checked three ways to the same count.</li>
+    </ul>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><p>Luis Antonio Santiago-Ramirez &middot; <a href="mailto:lasrsecond@gmail.com">lasrsecond@gmail.com</a> &middot; <a href="https://www.linkedin.com/in/luis-antonio-santiago-ramirez" target="_blank" rel="noopener">LinkedIn</a> &middot; <a href="https://github.com/SantRamLAnt" target="_blank" rel="noopener">github.com/SantRamLAnt</a></p><p>Synthetic data only. Built with an AI coding assistant.</p></div></footer>
+</body>
+</html>

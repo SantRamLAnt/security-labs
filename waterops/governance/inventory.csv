@@ -1,0 +1,6 @@
+table_name,what_it_holds,comes_from,records,owner,steward,updated,used_for
+gis_assets,"Water mains, valves and hydrants: type, material, size, install year, status and location",GIS,439,Engineering Manager,GIS Analyst,Weekly,"Where assets are, and how many each district has"
+work_orders,"Every job opened in 2026, with the asset it was for",Work order system,358,Distribution Operations Manager,Work Management Coordinator,Daily,Finding assets that need repeat repairs
+sensors,"The 32 pressure loggers, where each one sits and the unit it reports in","Logger register, a spreadsheet",32,Distribution Operations Manager,Instrument Technician,When a logger moves,Placing each reading on the map
+sensor_readings,"Simulated hourly pressure for September 14 to 27, 2026",Logger export,10680,Distribution Operations Manager,Instrument Technician,Hourly,Share of readings under 35 psi
+sensor_asset_lookup,Which hydrant each logger is mounted on,Typed by hand,30,None,None,No schedule,Joining readings to GIS and work orders

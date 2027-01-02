@@ -1,0 +1,26 @@
+table_name,field,type,required,meaning,allowed_values,blank,rules
+gis_assets,asset_id,text,yes,The ID every other system uses for this asset,"H, M or V, a dash and four digits",0,Q03 Q06 Q08
+gis_assets,asset_type,text,yes,What the asset is,"main, valve, hydrant",0,
+gis_assets,district,text,yes,Pressure district the asset is in,"Northgate, Summit Hill, Ridge Park, Eastfield, Riverside, Old Town, Mill Flats, Depot",0,
+gis_assets,material,text,yes,Pipe or body material,"cast iron, ductile iron, PVC, unknown",0,Q01
+gis_assets,diameter_in,whole number,yes,Nominal diameter in inches,"6, 8, 12",0,
+gis_assets,install_year,year,yes,Year the asset went into service,Four digits,6,Q02
+gis_assets,status,text,yes,Whether the asset is in service,"active, retired",0,Q08
+gis_assets,x_ft,whole number,yes,Feet east of the street grid origin,Any,0,Q09
+gis_assets,y_ft,whole number,yes,Feet north of the street grid origin,Any,0,Q09
+work_orders,wo_id,text,yes,Work order number,"WO, a dash and five digits",0,Q04
+work_orders,asset_id,text,yes,Asset the work was done on,Must exist in gis_assets,0,Q06
+work_orders,work_type,text,yes,What was done,"main break, leak repair, valve repair, hydrant repair, hydrant flush, leak survey, valve exercise",0,
+work_orders,work_class,text,yes,Whether the job fixed something or was planned,"corrective, preventive",0,
+work_orders,opened,date,yes,Day the work order was opened,2026 dates,0,Q05
+work_orders,closed,date,yes,Day the work order was closed,On or after opened,0,Q05
+sensors,sensor_tag,text,yes,ID printed on the logger,"PT, a dash and three digits",0,Q07
+sensors,district,text,yes,District the logger was installed in,"Northgate, Summit Hill, Ridge Park, Eastfield, Riverside, Old Town, Mill Flats, Depot",0,
+sensors,x_ft,whole number,yes,"Feet east, from the installer's GPS point",Any,0,Q09
+sensors,y_ft,whole number,yes,"Feet north, from the installer's GPS point",Any,0,Q09
+sensors,unit,text,yes,Unit the logger reports in,psi,0,Q11
+sensor_readings,sensor_tag,text,yes,Logger that took the reading,Must exist in sensors,0,Q12
+sensor_readings,reading_time,date and hour,yes,"Hour of the reading, local time",2026-09-14 00:00 to 2026-09-27 23:00,0,Q12
+sensor_readings,value,decimal,yes,"Pressure, in the unit listed for the logger",Zero or more,0,Q13
+sensor_asset_lookup,sensor_tag,text,yes,Logger being matched,"Must exist in sensors, once",0,Q07
+sensor_asset_lookup,asset_id,text,yes,Hydrant the logger is mounted on,"An active hydrant within 100 ft, used once",0,Q08 Q09 Q10

@@ -31,3 +31,5 @@ jobs:
           { echo '### Rules, matches and answer'; echo '```'; cat p.out; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
       - name: The committed Power BI tables are the ones these scripts produce
         run: git diff --exit-code -- waterops/model
+      - name: The governance pack agrees with the data
+        run: python3 waterops/governance/check.py
