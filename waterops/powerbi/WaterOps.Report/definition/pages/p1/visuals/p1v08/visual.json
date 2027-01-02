@@ -3,9 +3,9 @@
   "name": "p1v08",
   "position": {
     "x": 622,
-    "y": 492,
+    "y": 458,
     "z": 7000,
-    "height": 186,
+    "height": 224,
     "width": 638,
     "tabOrder": 7000
   },
@@ -41,7 +41,7 @@
                     }
                   },
                   {
-                    "value": "check valves and main sizes first. It’s the highest ground, and the six mains that keep failing are cast iron from 1934 to 1957.",
+                    "value": "mostly elevation. With no water moving, this ground gets about 38 psi, so there’s little room above 35. I’d ask an engineer about a boosted pressure zone, and plan replacement of the six cast iron mains separately.",
                     "textStyle": {
                       "fontSize": "11pt",
                       "color": "#15252B",
@@ -62,7 +62,7 @@
                     }
                   },
                   {
-                    "value": "a supply question. It’s high ground with no repeat repairs.",
+                    "value": "high ground too, about 40 psi with no water moving, and no repeat repairs. In the model, mains one size larger cut its readings under 35 from 18.5% to 0.2%.",
                     "textStyle": {
                       "fontSize": "11pt",
                       "color": "#15252B",

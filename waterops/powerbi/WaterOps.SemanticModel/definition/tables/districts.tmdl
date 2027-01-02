@@ -23,7 +23,7 @@ table districts
 		summarizeBy: none
 
 	/// The five districts with neither problem share one dot, so the labels can be read.
-	column chart_label = IF([Overlap] = "Neither", "Other five districts", districts[district])
+	column chart_label = IF([Overlap] = "Neither", "5 others", districts[district])
 		dataType: string
 		lineageTag: 578be194-53f3-5df5-98e3-4da9c8c48ef0
 		summarizeBy: none

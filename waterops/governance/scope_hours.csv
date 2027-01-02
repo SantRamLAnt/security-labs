@@ -5,5 +5,5 @@ task,name,roadmap,months,deliverable,lead,analyst,developer,basis
 4,Work order checks,R4,4-6,Two checks in the work order system and corrected records,4,21,40,"2 checks at 20 hours to build, 9 records at 1 hour, 12 to test, 4 for review"
 5,Weekly quality report,R5,4-6,Scheduled report and the first four issues,2,16,24,"24 hours to schedule the existing rules, 4 reports at 4 hours, 2 for review"
 6,Logger file checks,R6,7-9,Three checks that run when a file arrives,2,12,36,"3 checks at 12 hours to build and 4 to test, 2 for review"
-7,Dashboard and training,R7,10-11,"Scheduled dashboard, a user guide and two training sessions",2,16,24,"24 hours to schedule the refresh, 2 sessions at 8 hours with preparation, 2 for review"
+7,Dashboard and training,R7,10-11,"Scheduled dashboard, a user guide and two training sessions",2,24,24,"24 hours to schedule the refresh, 2 sessions at 8 hours with preparation, 8 to write the guide, 2 for review"
 8,Second assessment and closeout,R8,12,Updated scores and a final report,12,24,0,"6 topics at 4 hours for the analyst, 12 for the lead to review and present"

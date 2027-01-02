@@ -12,6 +12,7 @@ The question: where do low pressure and repeat work orders overlap? The write-up
 | `quality_rules.sql` | Thirteen quality rules, each with a target |
 | `answer.sql` | Answers the question by district |
 | `prepare.py` | Runs the SQL and writes `model/`, which Power BI reads. `--check` fails if a rule finds a different number of mistakes than were planted |
+| `what_if.py` | Reruns the model with larger mains, to see whether pipe size or ground elevation causes the low pressure |
 | `powerbi/` | The dashboard as a Power BI project (tables, measures and pages as text) |
 | `governance/` | Inventory, dictionary, maturity scores, roadmap and the hours in the sample scope. `check.py` compares them with the data |
 
@@ -23,4 +24,5 @@ python waterops/build_raw.py /tmp/fresh
 python waterops/compare.py /tmp/fresh
 python waterops/prepare.py --check
 python waterops/governance/check.py
+python waterops/what_if.py --check
 ```
