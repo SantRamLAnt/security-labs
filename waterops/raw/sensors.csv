@@ -1,0 +1,33 @@
+sensor_tag,district,x_ft,y_ft,unit
+PT-101,Northgate,1506,3514,psi
+PT-102,Northgate,507,2514,psi
+PT-103,Northgate,1510,2011,psi
+PT-104,Northgate,11,2015,psi
+PT-105,Summit Hill,3008,2009,psi
+PT-106,Summit Hill,2514,2007,psi
+PT-107,Summit Hill,2013,2504,psi
+PT-108,Summit Hill,2514,3513,psi
+PT-109,Ridge Park,4513,2011,psi
+PT-110,Ridge Park,4010,3014,psi
+PT-111,Ridge Park,5506,2505,kPa
+PT-112,Ridge Park,4507,3511,psi
+PT-113,Eastfield,6014,3004,psi
+PT-114,Eastfield,6006,2514,psi
+PT-115,Eastfield,7018,2006,psi
+PT-116,Eastfield,7007,3015,psi
+PT-117,Riverside,9,505,psi
+PT-118,Riverside,9,16,psi
+PT-119,Riverside,510,507,psi
+PT-120,Riverside,1517,5,psi
+PT-121,Old Town,2018,514,psi
+PT-122,Old Town,3013,513,psi
+PT-123,Old Town,3010,1011,psi
+PT-124,Old Town,2515,506,psi
+PT-125,Mill Flats,4508,1015,psi
+PT-126,Mill Flats,4507,13,psi
+PT-127,Mill Flats,4008,15,psi
+PT-128,Mill Flats,4510,1508,psi
+PT-129,Depot,7010,16,psi
+PT-130,Depot,7018,1008,psi
+PT-131,Depot,6009,1012,psi
+PT-132,Depot,7011,504,psi

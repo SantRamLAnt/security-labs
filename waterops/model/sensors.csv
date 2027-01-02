@@ -1,0 +1,33 @@
+sensor_tag,sensor_district,asset_id,asset_district,distance_ft,match_status,unit,x_ft,y_ft
+PT-101,Northgate,,,,No lookup row,psi,1506,3514
+PT-102,Northgate,H-0006,Northgate,6,Matched,psi,507,2514
+PT-103,Northgate,H-0013,Northgate,2,Matched,psi,1510,2011
+PT-104,Northgate,H-0001,Northgate,5,Matched,psi,11,2015
+PT-105,Summit Hill,H-0025,Summit Hill,4,Matched,psi,3008,2009
+PT-106,Summit Hill,H-0081,Old Town,2059,Over 100 ft away,psi,2514,2007
+PT-107,Summit Hill,H-0018,Summit Hill,6,Matched,psi,2013,2504
+PT-108,Summit Hill,H-0024,Summit Hill,4,Matched,psi,2514,3513
+PT-109,Ridge Park,H-0037,Ridge Park,1,Matched,psi,4513,2011
+PT-110,Ridge Park,H-0035,Ridge Park,4,Matched,psi,4010,3014
+PT-111,Ridge Park,H-0046,Ridge Park,8,Matched,kPa,5506,2505
+PT-112,Ridge Park,H-0040,Ridge Park,5,Matched,psi,4507,3511
+PT-113,Eastfield,H-0051,Eastfield,6,Matched,psi,6014,3004
+PT-114,Eastfield,H-0050,Eastfield,7,Matched,psi,6006,2514
+PT-115,Eastfield,H-0057,Eastfield,7,Matched,psi,7018,2006
+PT-116,Eastfield,H-0059,Eastfield,7,Asset retired,psi,7007,3015
+PT-117,Riverside,H-0066,Riverside,6,Matched,psi,9,505
+PT-118,Riverside,H-0066,Riverside,494,Over 100 ft away,psi,9,16
+PT-119,Riverside,H-0070,Riverside,4,Matched,psi,510,507
+PT-120,Riverside,H-0077,Riverside,7,Matched,psi,1517,5
+PT-121,Old Town,H-0082,Old Town,7,Matched,psi,2018,514
+PT-122,Old Town,H-0090,Old Town,3,Matched,psi,3013,513
+PT-123,Old Town,H-0091,Old Town,2,Matched,psi,3010,1011
+PT-124,Old Town,H-0086,Old Town,5,Matched,psi,2515,506
+PT-125,Mill Flats,H-0103,Mill Flats,6,Matched,psi,4508,1015
+PT-126,Mill Flats,H-0101,Mill Flats,6,Matched,psi,4507,13
+PT-127,Mill Flats,H-0999,,,Asset not in GIS,psi,4008,15
+PT-128,Mill Flats,H-0104,Mill Flats,3,Matched,psi,4510,1508
+PT-129,Depot,H-0121,Depot,6,Matched,psi,7010,16
+PT-130,Depot,,,,No lookup row,psi,7018,1008
+PT-131,Depot,H-0115,Depot,4,Matched,psi,6009,1012
+PT-132,Depot,H-0122,Depot,6,Matched,psi,7011,504

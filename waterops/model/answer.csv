@@ -1,0 +1,9 @@
+district,readings,pct_under_35,min_psi,active_assets,repeat_assets,repeat_wos,repeat_per_100,result
+Summit Hill,1008,72.7,23.6,51,6,15,29.4,Both
+Ridge Park,1344,18.5,27.8,55,0,0,0.0,Low pressure only
+Old Town,1344,0.0,68.9,57,7,22,38.6,Repeat work only
+Depot,1008,0.0,69.5,56,1,2,3.6,Neither
+Riverside,1008,0.0,82.2,56,1,2,3.6,Neither
+Eastfield,936,0.0,58.6,47,0,0,0.0,Neither
+Mill Flats,960,0.0,76.1,61,0,0,0.0,Neither
+Northgate,1008,0.0,66.4,55,0,0,0.0,Neither
