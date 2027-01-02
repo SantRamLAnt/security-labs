@@ -141,7 +141,12 @@ def work_orders(rnd, rows, break_asset):
         opened = date(2026, 1, 5) + timedelta(days=rnd.randint(0, 340) if day is None else day)
         wos.append([asset_id, kind, cls, opened, opened + timedelta(days=rnd.randint(0, 12))])
 
-    repeat = {d: rnd.sample([r for r in live if r[2] == d and r[1] == "main" and r[0] != break_asset], k)
+    def mains(d):        # in the two old districts the mains that keep failing are the cast iron ones
+        old = d in ("Summit Hill", "Old Town")
+        return [r for r in live if r[2] == d and r[1] == "main" and r[0] != break_asset
+                and (r[3] == "cast iron" or not old)]
+
+    repeat = {d: rnd.sample(mains(d), k)
               for d, k in {"Summit Hill": 6, "Old Town": 7, "Riverside": 1, "Depot": 1}.items()}
     busy = {r[0] for g in repeat.values() for r in g} | {break_asset}
     for r in rnd.sample([r for r in live if r[0] not in busy], 105):

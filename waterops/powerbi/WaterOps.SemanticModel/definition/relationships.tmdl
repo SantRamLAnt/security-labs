@@ -1,0 +1,16 @@
+relationship 506e1be0-5366-5766-b6e4-6cd4483fa83f
+	fromColumn: assets.district
+	toColumn: districts.district
+
+relationship 1c1549e8-b0d3-5c21-ba9c-f19288146fd7
+	fromColumn: work_orders.asset_id
+	toColumn: assets.asset_id
+
+relationship 1a1bb89c-a608-5716-9bfa-9d25aaf5abf7
+	fromColumn: sensors.asset_id
+	toColumn: assets.asset_id
+
+relationship ec3a1fa1-deb9-5d69-aedd-d18498fb36dc
+	fromColumn: pressure.sensor_tag
+	toColumn: sensors.sensor_tag
+

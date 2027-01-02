@@ -1,0 +1,80 @@
+table work_orders
+	lineageTag: b299f4d5-7992-5601-b15a-393c8d35d602
+
+	/// All work orders.
+	measure 'Work orders' = COUNTROWS(work_orders)
+		formatString: #,0
+		lineageTag: bd599bd1-ed68-51f0-8bf5-741af5025925
+
+	/// Repairs, not planned maintenance.
+	measure 'Corrective work orders' = CALCULATE(COUNTROWS(work_orders), work_orders[work_class] = "corrective")
+		formatString: #,0
+		lineageTag: 532dd6d8-03e4-58ae-b430-de2c44fca5ba
+
+	/// Assets with two or more corrective work orders.
+	measure 'Repeat assets' = COUNTROWS(FILTER(VALUES(work_orders[asset_id]), [Corrective work orders] >= 2)) + 0
+		formatString: #,0
+		lineageTag: c42e0149-a40c-55c9-b2ba-393851ee96dd
+
+	/// Corrective work orders on those assets.
+	measure 'Repeat work orders' = SUMX(FILTER(VALUES(work_orders[asset_id]), [Corrective work orders] >= 2), [Corrective work orders]) + 0
+		formatString: #,0
+		lineageTag: bb124aad-1901-5a2a-a4c6-1bb68589ac45
+
+	column wo_id
+		dataType: string
+		lineageTag: bfd8bdc3-ef2a-5051-a312-762ede66e1f3
+		summarizeBy: none
+		sourceColumn: wo_id
+
+	column asset_id
+		dataType: string
+		lineageTag: a06ea5a0-b7e7-5047-8c3a-d522ce451e38
+		summarizeBy: none
+		sourceColumn: asset_id
+
+	column work_type
+		dataType: string
+		lineageTag: 1dd66c81-3815-5e3a-a1b9-f55acff80289
+		summarizeBy: none
+		sourceColumn: work_type
+
+	column work_class
+		dataType: string
+		lineageTag: d46b00b2-7378-5f9c-85e6-c7d12e9928ec
+		summarizeBy: none
+		sourceColumn: work_class
+
+	column opened
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 43022a23-521d-5dcc-935e-c72eccf20409
+		summarizeBy: none
+		sourceColumn: opened
+
+	column closed
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 0751783b-3375-5ff6-b812-7c57562e17a1
+		summarizeBy: none
+		sourceColumn: closed
+
+	column opened_month
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: 1674a8c1-5160-5895-82c0-7b70207c6f79
+		summarizeBy: none
+		sourceColumn: opened_month
+
+	partition work_orders = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(Web.Contents(DataUrl, [RelativePath = "work_orders.csv"]), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Blanks = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"wo_id", type text}, {"asset_id", type text}, {"work_type", type text}, {"work_class", type text}, {"opened", type date}, {"closed", type date}}, "en-US"),
+				    Added = Table.AddColumn(Typed, "opened_month", each Date.StartOfMonth([opened]), type date)
+				in
+				    Added
+

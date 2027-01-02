@@ -1,0 +1,78 @@
+table pressure
+	lineageTag: 103b2264-cc23-5f2a-b8f0-8bcba8829609
+
+	/// Readings from loggers with a trusted match, without stuck values.
+	measure 'Good readings' = CALCULATE(COUNTROWS(pressure), sensors[match_status] = "Matched", pressure[reading_flag] = "ok")
+		formatString: #,0
+		lineageTag: c6632ca8-1b87-5a2c-a0a9-c8a3a02fd649
+
+	/// Good readings under 35 psi.
+	measure 'Low readings' = CALCULATE(COUNTROWS(pressure), sensors[match_status] = "Matched", pressure[reading_flag] = "ok", pressure[pressure_psi] < 35)
+		formatString: #,0
+		lineageTag: f789ad42-e4cb-5f30-978e-8ab8e65fbc62
+
+	/// Share of good readings under 35 psi.
+	measure '% under 35 psi' = DIVIDE([Low readings] + 0, [Good readings])
+		formatString: 0.0%
+		lineageTag: 7f3f67af-a440-5b28-a64e-31abc71390de
+
+	/// Average of the good readings.
+	measure 'Average psi' = CALCULATE(AVERAGE(pressure[pressure_psi]), sensors[match_status] = "Matched", pressure[reading_flag] = "ok")
+		formatString: 0.0
+		lineageTag: d6c063c1-2569-51cc-8241-61f33ecb22e9
+
+	/// Lowest good reading.
+	measure 'Lowest psi' = CALCULATE(MIN(pressure[pressure_psi]), sensors[match_status] = "Matched", pressure[reading_flag] = "ok")
+		formatString: 0.0
+		lineageTag: 17a48b1c-daf8-5898-8130-2618d829ef3e
+
+	/// What the lookup table gives you if nobody checks it.
+	measure '% under 35 psi, no checks' = DIVIDE(CALCULATE(COUNTROWS(pressure), pressure[pressure_psi] < 35) + 0, COUNTROWS(pressure))
+		formatString: 0.0%
+		lineageTag: 1e4d01d0-58be-5796-a313-8de173434492
+
+	column sensor_tag
+		dataType: string
+		lineageTag: 1e09bd1f-e9bd-506a-8dd8-fd9a81963f08
+		summarizeBy: none
+		sourceColumn: sensor_tag
+
+	column reading_time
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn
+		lineageTag: 9dc596d0-1ead-5385-864e-fc71bdd6e51f
+		summarizeBy: none
+		sourceColumn: reading_time
+
+	column pressure_psi
+		dataType: double
+		formatString: 0.0
+		lineageTag: 0528db89-4dd8-58d9-bf52-a6d6ea9d9e6e
+		summarizeBy: none
+		sourceColumn: pressure_psi
+
+	column reading_flag
+		dataType: string
+		lineageTag: ae743bc5-538d-5902-ab06-861f5fec29df
+		summarizeBy: none
+		sourceColumn: reading_flag
+
+	column hour_of_day
+		dataType: int64
+		formatString: 0
+		lineageTag: 261345cb-6bfe-5a07-bbd8-d1c6d36cfa2c
+		summarizeBy: none
+		sourceColumn: hour_of_day
+
+	partition pressure = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(Web.Contents(DataUrl, [RelativePath = "pressure.csv"]), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Blanks = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"sensor_tag", type text}, {"reading_time", type datetime}, {"pressure_psi", type number}, {"reading_flag", type text}}, "en-US"),
+				    Added = Table.AddColumn(Typed, "hour_of_day", each Time.Hour([reading_time]), Int64.Type)
+				in
+				    Added
+
