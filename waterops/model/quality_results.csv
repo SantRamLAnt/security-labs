@@ -1,0 +1,14 @@
+rule_id,dimension,table_name,rule,checked,failed,pass_pct,target_pct,result
+Q01,Completeness,gis_assets,Every water main has a known material,232,9,96.1,95,Meets target
+Q02,Completeness,gis_assets,Every asset has an install year,439,6,98.6,95,Meets target
+Q03,Uniqueness,gis_assets,An asset ID is used once,439,0,100.0,100,Meets target
+Q04,Uniqueness,work_orders,A work order number is used once,357,0,100.0,100,Meets target
+Q05,Validity,work_orders,A work order closes on or after the day it opens,357,4,98.9,100,Below target
+Q06,Consistency,work_orders,Every work order points at an asset that is in GIS,357,5,98.6,99,Below target
+Q07,Completeness,sensor_asset_lookup,Every logger has a row in the lookup table,32,2,93.8,100,Below target
+Q08,Consistency,sensor_asset_lookup,Every lookup row points at an active asset in GIS,30,2,93.3,100,Below target
+Q09,Accuracy,sensor_asset_lookup,A logger is within 100 ft of the hydrant it is matched to,29,2,93.1,100,Below target
+Q10,Uniqueness,sensor_asset_lookup,A hydrant carries one logger,29,1,96.6,100,Below target
+Q11,Validity,sensors,Every logger reports in psi,32,1,96.9,100,Below target
+Q12,Completeness,sensor_readings,Every logger reported all 336 hours,32,1,96.9,100,Below target
+Q13,Validity,sensor_readings,No logger repeats one value for 24 hours or more,32,1,96.9,100,Below target

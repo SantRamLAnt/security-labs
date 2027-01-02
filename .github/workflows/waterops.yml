@@ -1,0 +1,33 @@
+# Synthetic water utility: rebuild the data, compare it, run the checks. No credentials, no cloud.
+name: Water operations · data checks
+on:
+  push:
+    branches: [ main ]
+    paths: [ "waterops/**", ".github/workflows/waterops.yml" ]
+  pull_request:
+    paths: [ "waterops/**", ".github/workflows/waterops.yml" ]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checks:
+    name: "Water operations checks"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install --quiet -r waterops/requirements.txt
+      - name: Rebuild the raw tables and compare with the committed ones
+        run: |
+          set -o pipefail
+          python3 waterops/build_raw.py /tmp/fresh
+          python3 waterops/compare.py /tmp/fresh | tee c.out
+          { echo '### Rebuild matches'; echo '```'; cat c.out; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Match sensors, run the quality rules, answer the question
+        run: |
+          set -o pipefail
+          python3 waterops/prepare.py --check | tee p.out
+          { echo '### Rules, matches and answer'; echo '```'; cat p.out; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: The committed Power BI tables are the ones these scripts produce
+        run: git diff --exit-code -- waterops/model

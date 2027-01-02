@@ -1,0 +1,440 @@
+asset_id,asset_type,district,material,diameter_in,install_year,status,x_ft,y_ft
+M-0001,main,Northgate,ductile iron,8,1994,active,250,2000
+M-0002,main,Northgate,ductile iron,8,1993,active,0,2250
+M-0003,main,Northgate,ductile iron,6,1979,active,250,2500
+M-0004,main,Northgate,ductile iron,8,2004,active,0,2750
+M-0005,main,Northgate,ductile iron,8,1991,active,250,3000
+M-0006,main,Northgate,ductile iron,8,2004,active,0,3250
+M-0007,main,Northgate,ductile iron,6,1998,active,250,3500
+M-0008,main,Northgate,ductile iron,6,1987,active,750,2000
+M-0009,main,Northgate,ductile iron,8,1985,active,500,2250
+M-0010,main,Northgate,ductile iron,6,1983,active,750,2500
+M-0011,main,Northgate,ductile iron,6,2008,active,500,2750
+M-0012,main,Northgate,ductile iron,8,2002,active,750,3000
+M-0013,main,Northgate,ductile iron,8,2005,active,500,3250
+M-0014,main,Northgate,ductile iron,8,1987,active,750,3500
+M-0015,main,Northgate,PVC,8,2023,active,1250,2000
+M-0016,main,Northgate,ductile iron,8,2002,active,1000,2250
+M-0017,main,Northgate,ductile iron,8,1984,active,1250,2500
+M-0018,main,Northgate,ductile iron,6,2003,active,1000,2750
+M-0019,main,Northgate,PVC,8,2014,active,1250,3000
+M-0020,main,Northgate,ductile iron,8,1992,active,1000,3250
+M-0021,main,Northgate,ductile iron,8,2000,active,1250,3500
+M-0022,main,Northgate,ductile iron,8,1991,active,1750,2000
+M-0023,main,Northgate,unknown,8,2007,active,1500,2250
+M-0024,main,Northgate,PVC,6,1992,active,1750,2500
+M-0025,main,Northgate,ductile iron,6,1993,active,1500,2750
+M-0026,main,Northgate,ductile iron,8,1978,active,1750,3000
+M-0027,main,Northgate,ductile iron,6,1997,active,1500,3250
+M-0028,main,Northgate,ductile iron,8,1994,active,1750,3500
+M-0029,main,Summit Hill,cast iron,8,1948,active,2250,2000
+M-0030,main,Summit Hill,cast iron,6,1950,active,2000,2250
+M-0031,main,Summit Hill,cast iron,8,1941,active,2250,2500
+M-0032,main,Summit Hill,cast iron,8,1949,active,2000,2750
+M-0033,main,Summit Hill,PVC,6,1990,active,2250,3000
+M-0034,main,Summit Hill,cast iron,8,1957,active,2000,3250
+M-0035,main,Summit Hill,cast iron,8,1937,active,2250,3500
+M-0036,main,Summit Hill,cast iron,8,1934,active,2750,2000
+M-0037,main,Summit Hill,cast iron,8,1948,active,2500,2250
+M-0038,main,Summit Hill,cast iron,8,1942,active,2750,2500
+M-0039,main,Summit Hill,cast iron,8,1929,active,2500,2750
+M-0040,main,Summit Hill,cast iron,6,1937,active,2750,3000
+M-0041,main,Summit Hill,cast iron,8,1959,active,2500,3250
+M-0042,main,Summit Hill,cast iron,6,1962,active,2750,3500
+M-0043,main,Summit Hill,cast iron,8,1933,active,3250,2000
+M-0044,main,Summit Hill,cast iron,8,1937,active,3000,2250
+M-0045,main,Summit Hill,cast iron,8,1943,active,3250,2500
+M-0046,main,Summit Hill,cast iron,6,1948,active,3000,2750
+M-0047,main,Summit Hill,cast iron,8,1959,active,3250,3000
+M-0048,main,Summit Hill,cast iron,8,1928,active,3000,3250
+M-0049,main,Summit Hill,cast iron,8,1935,active,3250,3500
+M-0050,main,Summit Hill,cast iron,6,1955,active,3750,2000
+M-0051,main,Summit Hill,cast iron,6,1951,active,3500,2250
+M-0052,main,Summit Hill,cast iron,6,1962,active,3750,2500
+M-0053,main,Summit Hill,cast iron,6,1945,active,3500,2750
+M-0054,main,Summit Hill,ductile iron,8,2009,active,3750,3000
+M-0055,main,Summit Hill,cast iron,8,1929,active,3500,3250
+M-0056,main,Summit Hill,cast iron,8,1939,active,3750,3500
+M-0057,main,Ridge Park,ductile iron,8,2002,active,4250,2000
+M-0058,main,Ridge Park,ductile iron,6,1986,active,4000,2250
+M-0059,main,Ridge Park,ductile iron,8,1994,active,4250,2500
+M-0060,main,Ridge Park,ductile iron,8,1992,active,4000,2750
+M-0061,main,Ridge Park,ductile iron,8,1987,active,4250,3000
+M-0062,main,Ridge Park,ductile iron,8,2004,active,4000,3250
+M-0063,main,Ridge Park,ductile iron,8,1971,active,4250,3500
+M-0064,main,Ridge Park,ductile iron,8,1971,active,4750,2000
+M-0065,main,Ridge Park,ductile iron,8,1975,active,4500,2250
+M-0066,main,Ridge Park,ductile iron,6,1968,active,4750,2500
+M-0067,main,Ridge Park,ductile iron,8,1985,active,4500,2750
+M-0068,main,Ridge Park,ductile iron,8,1980,active,4750,3000
+M-0069,main,Ridge Park,ductile iron,8,1997,active,4500,3250
+M-0070,main,Ridge Park,ductile iron,6,2010,active,4750,3500
+M-0071,main,Ridge Park,ductile iron,8,1973,active,5250,2000
+M-0072,main,Ridge Park,ductile iron,8,2004,active,5000,2250
+M-0073,main,Ridge Park,PVC,8,2017,active,5250,2500
+M-0074,main,Ridge Park,ductile iron,8,1992,active,5000,2750
+M-0075,main,Ridge Park,ductile iron,6,1984,active,5250,3000
+M-0076,main,Ridge Park,ductile iron,8,1976,active,5000,3250
+M-0077,main,Ridge Park,ductile iron,8,1998,active,5250,3500
+M-0078,main,Ridge Park,ductile iron,6,1992,active,5750,2000
+M-0079,main,Ridge Park,ductile iron,8,1999,active,5500,2250
+M-0080,main,Ridge Park,ductile iron,8,2001,active,5750,2500
+M-0081,main,Ridge Park,PVC,8,1991,active,5500,2750
+M-0082,main,Ridge Park,ductile iron,6,1982,active,5750,3000
+M-0083,main,Ridge Park,ductile iron,6,1981,active,5500,3250
+M-0084,main,Ridge Park,ductile iron,6,1991,active,5750,3500
+M-0085,main,Eastfield,ductile iron,8,2005,active,6250,2000
+M-0086,main,Eastfield,PVC,8,2008,active,6000,2250
+M-0087,main,Eastfield,PVC,8,1998,active,6250,2500
+M-0088,main,Eastfield,PVC,6,2010,active,6000,2750
+M-0089,main,Eastfield,PVC,8,1989,active,6250,3000
+M-0090,main,Eastfield,PVC,6,1986,active,6000,3250
+M-0091,main,Eastfield,PVC,8,2016,active,6250,3500
+M-0092,main,Eastfield,PVC,6,2019,active,6750,2000
+M-0093,main,Eastfield,ductile iron,8,2008,active,6500,2250
+M-0094,main,Eastfield,PVC,8,2014,active,6750,2500
+M-0095,main,Eastfield,ductile iron,8,2000,active,6500,2750
+M-0096,main,Eastfield,PVC,8,2010,active,6750,3000
+M-0097,main,Eastfield,PVC,6,2001,active,6500,3250
+M-0098,main,Eastfield,PVC,8,2023,active,6750,3500
+M-0099,main,Eastfield,PVC,8,2015,active,7250,2000
+M-0100,main,Eastfield,unknown,8,2003,active,7000,2250
+M-0101,main,Eastfield,PVC,6,1999,active,7250,2500
+M-0102,main,Eastfield,PVC,8,2016,active,7000,2750
+M-0103,main,Eastfield,ductile iron,8,1995,active,7250,3000
+M-0104,main,Eastfield,PVC,6,2014,active,7000,3250
+M-0105,main,Eastfield,PVC,8,2016,active,7250,3500
+M-0106,main,Eastfield,PVC,8,2012,active,7500,2250
+M-0107,main,Eastfield,PVC,8,1999,active,7500,2750
+M-0108,main,Eastfield,unknown,6,2020,active,7500,3250
+M-0109,main,Riverside,unknown,8,1992,active,250,0
+M-0110,main,Riverside,ductile iron,8,1986,active,0,250
+M-0111,main,Riverside,ductile iron,8,1970,active,250,500
+M-0112,main,Riverside,ductile iron,8,2001,active,0,750
+M-0113,main,Riverside,ductile iron,8,1999,active,250,1000
+M-0114,main,Riverside,ductile iron,6,1978,active,0,1250
+M-0115,main,Riverside,PVC,12,1994,active,250,1500
+M-0116,main,Riverside,ductile iron,8,1976,active,0,1750
+M-0117,main,Riverside,ductile iron,6,1976,active,750,0
+M-0118,main,Riverside,ductile iron,8,1979,active,500,250
+M-0119,main,Riverside,PVC,8,2006,active,750,500
+M-0120,main,Riverside,ductile iron,8,1974,active,500,750
+M-0121,main,Riverside,PVC,8,2004,active,750,1000
+M-0122,main,Riverside,ductile iron,8,1996,active,500,1250
+M-0123,main,Riverside,ductile iron,12,1996,active,750,1500
+M-0124,main,Riverside,ductile iron,8,1997,active,500,1750
+M-0125,main,Riverside,ductile iron,8,2007,active,1250,0
+M-0126,main,Riverside,ductile iron,8,1982,active,1000,250
+M-0127,main,Riverside,ductile iron,8,1977,active,1250,500
+M-0128,main,Riverside,ductile iron,8,1970,active,1000,750
+M-0129,main,Riverside,ductile iron,8,1984,active,1250,1000
+M-0130,main,Riverside,ductile iron,8,1970,active,1000,1250
+M-0131,main,Riverside,unknown,12,1977,active,1250,1500
+M-0132,main,Riverside,ductile iron,8,1985,active,1000,1750
+M-0133,main,Riverside,ductile iron,6,1970,active,1750,0
+M-0134,main,Riverside,ductile iron,6,1970,active,1500,250
+M-0135,main,Riverside,ductile iron,8,1971,active,1750,500
+M-0136,main,Riverside,unknown,6,2010,active,1500,750
+M-0137,main,Riverside,ductile iron,8,2004,active,1750,1000
+M-0138,main,Riverside,ductile iron,8,1975,active,1500,1250
+M-0139,main,Riverside,ductile iron,12,2003,active,1750,1500
+M-0140,main,Riverside,ductile iron,8,1983,active,1500,1750
+M-0141,main,Old Town,PVC,8,2013,active,2250,0
+M-0142,main,Old Town,cast iron,6,1945,active,2000,250
+M-0143,main,Old Town,cast iron,8,1960,active,2250,500
+M-0144,main,Old Town,cast iron,8,1960,active,2000,750
+M-0145,main,Old Town,cast iron,8,1929,active,2250,1000
+M-0146,main,Old Town,cast iron,8,1928,active,2000,1250
+M-0147,main,Old Town,cast iron,12,1936,active,2250,1500
+M-0148,main,Old Town,cast iron,8,1932,active,2000,1750
+M-0149,main,Old Town,ductile iron,8,1999,active,2750,0
+M-0150,main,Old Town,cast iron,6,1950,active,2500,250
+M-0151,main,Old Town,cast iron,8,1935,active,2750,500
+M-0152,main,Old Town,cast iron,6,1944,active,2500,750
+M-0153,main,Old Town,PVC,8,1985,active,2750,1000
+M-0154,main,Old Town,cast iron,8,1937,active,2500,1250
+M-0155,main,Old Town,cast iron,12,1944,active,2750,1500
+M-0156,main,Old Town,cast iron,8,1931,active,2500,1750
+M-0157,main,Old Town,cast iron,6,1932,active,3250,0
+M-0158,main,Old Town,cast iron,8,1945,active,3000,250
+M-0159,main,Old Town,cast iron,6,1956,active,3250,500
+M-0160,main,Old Town,ductile iron,6,1977,active,3000,750
+M-0161,main,Old Town,cast iron,6,1939,active,3250,1000
+M-0162,main,Old Town,cast iron,8,1952,active,3000,1250
+M-0163,main,Old Town,cast iron,12,1958,active,3250,1500
+M-0164,main,Old Town,cast iron,8,1940,active,3000,1750
+M-0165,main,Old Town,ductile iron,6,1995,active,3750,0
+M-0166,main,Old Town,ductile iron,8,1991,active,3500,250
+M-0167,main,Old Town,PVC,8,2020,active,3750,500
+M-0168,main,Old Town,cast iron,8,1948,active,3500,750
+M-0169,main,Old Town,cast iron,6,1959,active,3750,1000
+M-0170,main,Old Town,cast iron,8,1941,active,3500,1250
+M-0171,main,Old Town,cast iron,12,1934,active,3750,1500
+M-0172,main,Old Town,cast iron,8,1957,active,3500,1750
+M-0173,main,Mill Flats,ductile iron,6,2003,active,4250,0
+M-0174,main,Mill Flats,ductile iron,6,2000,active,4000,250
+M-0175,main,Mill Flats,ductile iron,8,1972,active,4250,500
+M-0176,main,Mill Flats,ductile iron,8,1973,active,4000,750
+M-0177,main,Mill Flats,ductile iron,6,1995,active,4250,1000
+M-0178,main,Mill Flats,ductile iron,8,1968,active,4000,1250
+M-0179,main,Mill Flats,ductile iron,12,1980,active,4250,1500
+M-0180,main,Mill Flats,ductile iron,8,1978,active,4000,1750
+M-0181,main,Mill Flats,ductile iron,6,2000,active,4750,0
+M-0182,main,Mill Flats,ductile iron,6,1969,active,4500,250
+M-0183,main,Mill Flats,ductile iron,8,1972,active,4750,500
+M-0184,main,Mill Flats,PVC,6,1993,active,4500,750
+M-0185,main,Mill Flats,ductile iron,8,1996,active,4750,1000
+M-0186,main,Mill Flats,ductile iron,8,1976,active,4500,1250
+M-0187,main,Mill Flats,ductile iron,12,1994,active,4750,1500
+M-0188,main,Mill Flats,ductile iron,8,1989,active,4500,1750
+M-0189,main,Mill Flats,ductile iron,8,1981,active,5250,0
+M-0190,main,Mill Flats,ductile iron,8,1991,active,5000,250
+M-0191,main,Mill Flats,ductile iron,8,1979,active,5250,500
+M-0192,main,Mill Flats,ductile iron,6,2004,active,5000,750
+M-0193,main,Mill Flats,ductile iron,8,2010,active,5250,1000
+M-0194,main,Mill Flats,ductile iron,8,1979,active,5000,1250
+M-0195,main,Mill Flats,ductile iron,12,1990,active,5250,1500
+M-0196,main,Mill Flats,ductile iron,6,1993,active,5000,1750
+M-0197,main,Mill Flats,ductile iron,8,1995,active,5750,0
+M-0198,main,Mill Flats,ductile iron,8,1976,active,5500,250
+M-0199,main,Mill Flats,ductile iron,8,1985,active,5750,500
+M-0200,main,Mill Flats,ductile iron,8,2004,active,5500,750
+M-0201,main,Mill Flats,ductile iron,6,1990,active,5750,1000
+M-0202,main,Mill Flats,unknown,8,1999,active,5500,1250
+M-0203,main,Mill Flats,PVC,12,2023,active,5750,1500
+M-0204,main,Mill Flats,ductile iron,6,1983,active,5500,1750
+M-0205,main,Depot,PVC,6,1989,active,6250,0
+M-0206,main,Depot,PVC,8,2023,active,6000,250
+M-0207,main,Depot,PVC,8,1995,active,6250,500
+M-0208,main,Depot,PVC,6,2010,active,6000,750
+M-0209,main,Depot,ductile iron,6,1976,active,6250,1000
+M-0210,main,Depot,ductile iron,8,1970,active,6000,1250
+M-0211,main,Depot,PVC,12,2019,active,6250,1500
+M-0212,main,Depot,PVC,8,2007,active,6000,1750
+M-0213,main,Depot,PVC,6,2010,active,6750,0
+M-0214,main,Depot,PVC,6,2009,active,6500,250
+M-0215,main,Depot,PVC,8,2011,active,6750,500
+M-0216,main,Depot,PVC,8,1998,active,6500,750
+M-0217,main,Depot,ductile iron,8,2004,active,6750,1000
+M-0218,main,Depot,ductile iron,8,2008,active,6500,1250
+M-0219,main,Depot,unknown,12,2022,active,6750,1500
+M-0220,main,Depot,PVC,8,2005,active,6500,1750
+M-0221,main,Depot,PVC,8,1995,active,7250,0
+M-0222,main,Depot,ductile iron,6,2000,active,7000,250
+M-0223,main,Depot,PVC,6,1989,active,7250,500
+M-0224,main,Depot,ductile iron,8,1971,active,7000,750
+M-0225,main,Depot,PVC,8,2004,active,7250,1000
+M-0226,main,Depot,PVC,6,1988,active,7000,1250
+M-0227,main,Depot,PVC,12,2015,active,7250,1500
+M-0228,main,Depot,PVC,8,1998,active,7000,1750
+M-0229,main,Depot,unknown,8,2024,active,7500,250
+M-0230,main,Depot,ductile iron,8,1992,active,7500,750
+M-0231,main,Depot,PVC,8,2007,active,7500,1250
+M-0232,main,Depot,PVC,6,2022,active,7500,1750
+H-0001,hydrant,Northgate,ductile iron,6,2000,active,12,2010
+H-0002,hydrant,Northgate,ductile iron,6,2006,active,12,2510
+H-0004,hydrant,Northgate,ductile iron,6,1960,active,12,3510
+H-0006,hydrant,Northgate,ductile iron,6,1994,active,512,2510
+H-0007,hydrant,Northgate,ductile iron,6,1957,active,512,3010
+H-0008,hydrant,Northgate,ductile iron,6,2011,active,512,3510
+H-0009,hydrant,Northgate,ductile iron,6,1989,active,1012,2010
+H-0012,hydrant,Northgate,ductile iron,6,1988,active,1012,3510
+H-0013,hydrant,Northgate,ductile iron,6,2009,active,1512,2010
+H-0014,hydrant,Northgate,ductile iron,6,1975,active,1512,2510
+H-0016,hydrant,Northgate,ductile iron,6,1976,active,1512,3510
+H-0018,hydrant,Summit Hill,ductile iron,6,1969,active,2012,2510
+H-0019,hydrant,Summit Hill,ductile iron,6,2010,active,2012,3010
+H-0020,hydrant,Summit Hill,ductile iron,6,1985,active,2012,3510
+H-0021,hydrant,Summit Hill,ductile iron,6,2013,active,2512,2010
+H-0024,hydrant,Summit Hill,ductile iron,6,2008,active,2512,3510
+H-0025,hydrant,Summit Hill,ductile iron,6,1963,active,3012,2010
+H-0026,hydrant,Summit Hill,ductile iron,6,1957,active,3012,2510
+H-0028,hydrant,Summit Hill,ductile iron,6,1961,active,3012,3510
+H-0029,hydrant,Summit Hill,ductile iron,6,1958,active,3512,2010
+H-0031,hydrant,Summit Hill,ductile iron,6,1963,active,3512,3010
+H-0033,hydrant,Ridge Park,ductile iron,6,1968,active,4012,2010
+H-0034,hydrant,Ridge Park,ductile iron,6,2019,active,4012,2510
+H-0035,hydrant,Ridge Park,ductile iron,6,1964,active,4012,3010
+H-0036,hydrant,Ridge Park,ductile iron,6,1995,active,4012,3510
+H-0037,hydrant,Ridge Park,ductile iron,6,2013,active,4512,2010
+H-0038,hydrant,Ridge Park,ductile iron,6,1982,active,4512,2510
+H-0039,hydrant,Ridge Park,ductile iron,6,2024,active,4512,3010
+H-0040,hydrant,Ridge Park,ductile iron,6,1962,active,4512,3510
+H-0041,hydrant,Ridge Park,ductile iron,6,1958,active,5012,2010
+H-0042,hydrant,Ridge Park,ductile iron,6,1987,active,5012,2510
+H-0043,hydrant,Ridge Park,ductile iron,6,1969,active,5012,3010
+H-0046,hydrant,Ridge Park,ductile iron,6,1992,active,5512,2510
+H-0049,hydrant,Eastfield,ductile iron,6,1992,active,6012,2010
+H-0050,hydrant,Eastfield,ductile iron,6,1963,active,6012,2510
+H-0051,hydrant,Eastfield,ductile iron,6,1987,active,6012,3010
+H-0054,hydrant,Eastfield,ductile iron,6,1958,active,6512,2510
+H-0055,hydrant,Eastfield,ductile iron,6,1963,active,6512,3010
+H-0057,hydrant,Eastfield,ductile iron,6,2004,active,7012,2010
+H-0058,hydrant,Eastfield,ductile iron,6,1977,active,7012,2510
+H-0059,hydrant,Eastfield,ductile iron,6,1990,retired,7012,3010
+H-0060,hydrant,Eastfield,ductile iron,6,1955,active,7012,3510
+H-0061,hydrant,Eastfield,ductile iron,6,1996,active,7512,2010
+H-0062,hydrant,Eastfield,ductile iron,6,1969,active,7512,2510
+H-0064,hydrant,Eastfield,ductile iron,6,2016,active,7512,3510
+H-0065,hydrant,Riverside,ductile iron,6,1995,active,12,10
+H-0066,hydrant,Riverside,ductile iron,6,1984,active,12,510
+H-0067,hydrant,Riverside,ductile iron,6,1986,active,12,1010
+H-0068,hydrant,Riverside,ductile iron,6,1980,active,12,1510
+H-0069,hydrant,Riverside,ductile iron,6,2010,active,512,10
+H-0070,hydrant,Riverside,ductile iron,6,1975,active,512,510
+H-0074,hydrant,Riverside,ductile iron,6,1962,active,1012,510
+H-0077,hydrant,Riverside,ductile iron,6,2019,active,1512,10
+H-0078,hydrant,Riverside,ductile iron,6,2007,active,1512,510
+H-0080,hydrant,Riverside,ductile iron,6,1990,active,1512,1510
+H-0081,hydrant,Old Town,ductile iron,6,2009,active,2012,10
+H-0082,hydrant,Old Town,ductile iron,6,2007,active,2012,510
+H-0083,hydrant,Old Town,ductile iron,6,1976,active,2012,1010
+H-0085,hydrant,Old Town,ductile iron,6,1985,active,2512,10
+H-0086,hydrant,Old Town,ductile iron,6,1982,active,2512,510
+H-0087,hydrant,Old Town,ductile iron,6,2018,active,2512,1010
+H-0090,hydrant,Old Town,ductile iron,6,1992,active,3012,510
+H-0091,hydrant,Old Town,ductile iron,6,2023,active,3012,1010
+H-0092,hydrant,Old Town,ductile iron,6,1982,active,3012,1510
+H-0093,hydrant,Old Town,ductile iron,6,1978,active,3512,10
+H-0094,hydrant,Old Town,ductile iron,6,1990,active,3512,510
+H-0096,hydrant,Old Town,ductile iron,6,1963,active,3512,1510
+H-0097,hydrant,Mill Flats,ductile iron,6,1994,active,4012,10
+H-0099,hydrant,Mill Flats,ductile iron,6,1999,active,4012,1010
+H-0100,hydrant,Mill Flats,ductile iron,6,1955,active,4012,1510
+H-0101,hydrant,Mill Flats,ductile iron,6,1996,active,4512,10
+H-0103,hydrant,Mill Flats,ductile iron,6,2005,active,4512,1010
+H-0104,hydrant,Mill Flats,ductile iron,6,2021,active,4512,1510
+H-0106,hydrant,Mill Flats,ductile iron,6,2006,active,5012,510
+H-0107,hydrant,Mill Flats,ductile iron,6,1974,active,5012,1010
+H-0108,hydrant,Mill Flats,ductile iron,6,1963,active,5012,1510
+H-0109,hydrant,Mill Flats,ductile iron,6,2017,active,5512,10
+H-0110,hydrant,Mill Flats,ductile iron,6,1994,active,5512,510
+H-0111,hydrant,Mill Flats,ductile iron,6,2001,active,5512,1010
+H-0112,hydrant,Mill Flats,ductile iron,6,1988,active,5512,1510
+H-0114,hydrant,Depot,ductile iron,6,2000,active,6012,510
+H-0115,hydrant,Depot,ductile iron,6,1968,active,6012,1010
+H-0116,hydrant,Depot,ductile iron,6,1987,active,6012,1510
+H-0117,hydrant,Depot,ductile iron,6,1983,active,6512,10
+H-0118,hydrant,Depot,ductile iron,6,1967,active,6512,510
+H-0119,hydrant,Depot,ductile iron,6,2014,active,6512,1010
+H-0120,hydrant,Depot,ductile iron,6,1958,active,6512,1510
+H-0121,hydrant,Depot,ductile iron,6,1997,active,7012,10
+H-0122,hydrant,Depot,ductile iron,6,1991,active,7012,510
+H-0123,hydrant,Depot,ductile iron,6,2010,active,7012,1010
+H-0124,hydrant,Depot,ductile iron,6,1985,active,7012,1510
+H-0125,hydrant,Depot,ductile iron,6,2008,active,7512,10
+H-0126,hydrant,Depot,ductile iron,6,1973,active,7512,510
+H-0128,hydrant,Depot,ductile iron,6,2005,active,7512,1510
+V-0001,valve,Northgate,ductile iron,8,2005,active,-8,2010
+V-0002,valve,Northgate,ductile iron,8,1989,active,-8,2510
+V-0003,valve,Northgate,ductile iron,8,1995,active,-8,3010
+V-0004,valve,Northgate,ductile iron,8,1997,active,-8,3510
+V-0005,valve,Northgate,ductile iron,8,2001,active,492,2010
+V-0006,valve,Northgate,ductile iron,8,1960,active,492,2510
+V-0007,valve,Northgate,ductile iron,8,1989,active,492,3010
+V-0008,valve,Northgate,ductile iron,8,1967,active,492,3510
+V-0009,valve,Northgate,ductile iron,8,2012,active,992,2010
+V-0010,valve,Northgate,ductile iron,8,1973,active,992,2510
+V-0011,valve,Northgate,ductile iron,8,1955,active,992,3010
+V-0012,valve,Northgate,ductile iron,8,2009,active,992,3510
+V-0013,valve,Northgate,ductile iron,8,1999,active,1492,2010
+V-0014,valve,Northgate,ductile iron,8,1969,active,1492,2510
+V-0015,valve,Northgate,ductile iron,8,1988,active,1492,3010
+V-0016,valve,Northgate,ductile iron,8,1966,active,1492,3510
+V-0017,valve,Summit Hill,ductile iron,8,1984,active,1992,2010
+V-0018,valve,Summit Hill,ductile iron,8,1997,active,1992,2510
+V-0019,valve,Summit Hill,ductile iron,8,2016,active,1992,3010
+V-0020,valve,Summit Hill,ductile iron,8,1955,active,1992,3510
+V-0022,valve,Summit Hill,ductile iron,8,2012,active,2492,2510
+V-0023,valve,Summit Hill,ductile iron,8,1972,active,2492,3010
+V-0024,valve,Summit Hill,ductile iron,8,1960,active,2492,3510
+V-0025,valve,Summit Hill,ductile iron,8,1970,active,2992,2010
+V-0026,valve,Summit Hill,ductile iron,8,1989,active,2992,2510
+V-0027,valve,Summit Hill,ductile iron,8,2020,active,2992,3010
+V-0028,valve,Summit Hill,ductile iron,8,2024,active,2992,3510
+V-0030,valve,Summit Hill,ductile iron,8,2024,active,3492,2510
+V-0031,valve,Summit Hill,ductile iron,8,2014,active,3492,3010
+V-0034,valve,Ridge Park,ductile iron,8,1973,active,3992,2510
+V-0035,valve,Ridge Park,ductile iron,8,2017,active,3992,3010
+V-0036,valve,Ridge Park,ductile iron,8,1973,active,3992,3510
+V-0037,valve,Ridge Park,ductile iron,8,2013,active,4492,2010
+V-0038,valve,Ridge Park,ductile iron,8,2001,active,4492,2510
+V-0039,valve,Ridge Park,ductile iron,8,2000,active,4492,3010
+V-0040,valve,Ridge Park,ductile iron,8,,active,4492,3510
+V-0041,valve,Ridge Park,ductile iron,8,2009,active,4992,2010
+V-0042,valve,Ridge Park,ductile iron,8,2020,active,4992,2510
+V-0043,valve,Ridge Park,ductile iron,8,1986,active,4992,3010
+V-0044,valve,Ridge Park,ductile iron,8,1971,active,4992,3510
+V-0045,valve,Ridge Park,ductile iron,8,1983,active,5492,2010
+V-0046,valve,Ridge Park,ductile iron,8,1971,active,5492,2510
+V-0047,valve,Ridge Park,ductile iron,8,1976,active,5492,3010
+V-0048,valve,Ridge Park,ductile iron,8,1975,active,5492,3510
+V-0050,valve,Eastfield,ductile iron,8,1964,active,5992,2510
+V-0053,valve,Eastfield,ductile iron,8,2008,active,6492,2010
+V-0054,valve,Eastfield,ductile iron,8,1956,active,6492,2510
+V-0055,valve,Eastfield,ductile iron,8,2005,active,6492,3010
+V-0056,valve,Eastfield,ductile iron,8,1975,active,6492,3510
+V-0057,valve,Eastfield,ductile iron,8,2022,active,6992,2010
+V-0058,valve,Eastfield,ductile iron,8,,active,6992,2510
+V-0060,valve,Eastfield,ductile iron,8,,active,6992,3510
+V-0061,valve,Eastfield,ductile iron,8,1970,active,7492,2010
+V-0062,valve,Eastfield,ductile iron,8,1998,active,7492,2510
+V-0063,valve,Eastfield,ductile iron,8,1956,active,7492,3010
+V-0064,valve,Eastfield,ductile iron,8,1976,active,7492,3510
+V-0065,valve,Riverside,ductile iron,8,1990,active,-8,10
+V-0067,valve,Riverside,ductile iron,8,2001,active,-8,1010
+V-0068,valve,Riverside,ductile iron,8,1979,active,-8,1510
+V-0069,valve,Riverside,ductile iron,8,1987,active,492,10
+V-0070,valve,Riverside,ductile iron,8,1961,active,492,510
+V-0071,valve,Riverside,ductile iron,8,1955,active,492,1010
+V-0072,valve,Riverside,ductile iron,8,2021,active,492,1510
+V-0073,valve,Riverside,ductile iron,8,2019,active,992,10
+V-0074,valve,Riverside,ductile iron,8,2003,active,992,510
+V-0075,valve,Riverside,ductile iron,8,1990,active,992,1010
+V-0076,valve,Riverside,ductile iron,8,1959,active,992,1510
+V-0077,valve,Riverside,ductile iron,8,2012,active,1492,10
+V-0079,valve,Riverside,ductile iron,8,1964,active,1492,1010
+V-0080,valve,Riverside,ductile iron,8,1988,active,1492,1510
+V-0081,valve,Old Town,ductile iron,8,1984,active,1992,10
+V-0082,valve,Old Town,ductile iron,8,,active,1992,510
+V-0083,valve,Old Town,ductile iron,8,1999,active,1992,1010
+V-0084,valve,Old Town,ductile iron,8,1957,active,1992,1510
+V-0086,valve,Old Town,ductile iron,8,1970,active,2492,510
+V-0087,valve,Old Town,ductile iron,8,2012,active,2492,1010
+V-0088,valve,Old Town,ductile iron,8,1978,active,2492,1510
+V-0090,valve,Old Town,ductile iron,8,1981,active,2992,510
+V-0091,valve,Old Town,ductile iron,8,2004,active,2992,1010
+V-0092,valve,Old Town,ductile iron,8,1974,active,2992,1510
+V-0093,valve,Old Town,ductile iron,8,1975,active,3492,10
+V-0095,valve,Old Town,ductile iron,8,2001,active,3492,1010
+V-0096,valve,Old Town,ductile iron,8,2013,active,3492,1510
+V-0097,valve,Mill Flats,ductile iron,8,1960,active,3992,10
+V-0098,valve,Mill Flats,ductile iron,8,1977,active,3992,510
+V-0099,valve,Mill Flats,ductile iron,8,2024,active,3992,1010
+V-0100,valve,Mill Flats,ductile iron,8,1977,active,3992,1510
+V-0101,valve,Mill Flats,ductile iron,8,,active,4492,10
+V-0102,valve,Mill Flats,ductile iron,8,2012,active,4492,510
+V-0103,valve,Mill Flats,ductile iron,8,1957,active,4492,1010
+V-0104,valve,Mill Flats,ductile iron,8,1976,active,4492,1510
+V-0105,valve,Mill Flats,ductile iron,8,1960,active,4992,10
+V-0106,valve,Mill Flats,ductile iron,8,2009,active,4992,510
+V-0107,valve,Mill Flats,ductile iron,8,1968,active,4992,1010
+V-0108,valve,Mill Flats,ductile iron,8,2018,active,4992,1510
+V-0109,valve,Mill Flats,ductile iron,8,2019,active,5492,10
+V-0110,valve,Mill Flats,ductile iron,8,1972,active,5492,510
+V-0111,valve,Mill Flats,ductile iron,8,1991,active,5492,1010
+V-0112,valve,Mill Flats,ductile iron,8,2018,active,5492,1510
+V-0113,valve,Depot,ductile iron,8,2015,active,5992,10
+V-0114,valve,Depot,ductile iron,8,2005,active,5992,510
+V-0115,valve,Depot,ductile iron,8,2003,active,5992,1010
+V-0116,valve,Depot,ductile iron,8,2005,active,5992,1510
+V-0117,valve,Depot,ductile iron,8,1985,active,6492,10
+V-0118,valve,Depot,ductile iron,8,1969,active,6492,510
+V-0119,valve,Depot,ductile iron,8,1982,active,6492,1010
+V-0120,valve,Depot,ductile iron,8,1980,active,6492,1510
+V-0122,valve,Depot,ductile iron,8,,active,6992,510
+V-0123,valve,Depot,ductile iron,8,1997,active,6992,1010
+V-0125,valve,Depot,ductile iron,8,1978,active,7492,10
+V-0126,valve,Depot,ductile iron,8,2002,active,7492,510
+V-0127,valve,Depot,ductile iron,8,1987,active,7492,1010
+V-0128,valve,Depot,ductile iron,8,1985,active,7492,1510
