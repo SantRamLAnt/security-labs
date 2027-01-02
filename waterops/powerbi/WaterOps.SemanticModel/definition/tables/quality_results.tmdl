@@ -1,0 +1,77 @@
+table quality_results
+	lineageTag: 07bc41f4-13dc-5715-92c7-0ed44ee93d21
+
+	/// Rules that miss their target.
+	measure 'Rules below target' = CALCULATE(COUNTROWS(quality_results), quality_results[result] = "Below target") + 0
+		formatString: 0
+		lineageTag: 6f940c69-62e8-5a2d-ab3f-73b313663018
+
+	column rule_id
+		dataType: string
+		lineageTag: 16107f4a-0c45-531c-bb62-749bcb86b7b5
+		summarizeBy: none
+		sourceColumn: rule_id
+
+	column dimension
+		dataType: string
+		lineageTag: 02d42c95-ebb7-55a2-91b6-3dfd6156292e
+		summarizeBy: none
+		sourceColumn: dimension
+
+	column table_name
+		dataType: string
+		lineageTag: 44acc978-45ab-5c52-9a26-62373653faab
+		summarizeBy: none
+		sourceColumn: table_name
+
+	column rule
+		dataType: string
+		lineageTag: 4a311fac-3bc1-5ab7-8dda-ea4c36a6a059
+		summarizeBy: none
+		sourceColumn: rule
+
+	column checked
+		dataType: int64
+		formatString: 0
+		lineageTag: 0e3d05a8-63f6-512d-aec1-070e0790d279
+		summarizeBy: none
+		sourceColumn: checked
+
+	column failed
+		dataType: int64
+		formatString: 0
+		lineageTag: ccea374a-e4fa-5c67-bfff-3c259bcbd4b1
+		summarizeBy: none
+		sourceColumn: failed
+
+	column pass_pct
+		dataType: double
+		formatString: 0.0
+		lineageTag: 9c699a60-673c-5797-aebd-8440db74b1c7
+		summarizeBy: none
+		sourceColumn: pass_pct
+
+	column target_pct
+		dataType: int64
+		formatString: 0
+		lineageTag: b7fa6445-200c-56a9-90e7-71e679a0093a
+		summarizeBy: none
+		sourceColumn: target_pct
+
+	column result
+		dataType: string
+		lineageTag: 0ab8cf30-3c5c-56e0-8990-919c12cd49a2
+		summarizeBy: none
+		sourceColumn: result
+
+	partition quality_results = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(Web.Contents(DataUrl, [RelativePath = "quality_results.csv"]), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Blanks = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"rule_id", type text}, {"dimension", type text}, {"table_name", type text}, {"rule", type text}, {"checked", Int64.Type}, {"failed", Int64.Type}, {"pass_pct", type number}, {"target_pct", Int64.Type}, {"result", type text}}, "en-US")
+				in
+				    Typed
+

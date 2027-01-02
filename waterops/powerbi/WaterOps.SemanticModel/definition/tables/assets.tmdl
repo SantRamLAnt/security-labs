@@ -1,0 +1,83 @@
+table assets
+	lineageTag: e98ac680-63b6-59b5-8a1c-01a0dab45c43
+
+	/// Assets in service.
+	measure 'Active assets' = CALCULATE(COUNTROWS(assets), assets[status] = "active")
+		formatString: #,0
+		lineageTag: f08b195f-bf2f-5d99-a9a5-bd59e18136df
+
+	/// So a big district and a small one can be compared.
+	measure 'Repeat work orders per 100 assets' = DIVIDE(100 * [Repeat work orders], [Active assets])
+		formatString: 0.0
+		lineageTag: b47c00a0-6b4b-5b70-8c95-a5f104fa0195
+
+	column asset_id
+		dataType: string
+		isKey
+		lineageTag: aa41dd57-e62f-5e9d-8294-f84efa371712
+		summarizeBy: none
+		sourceColumn: asset_id
+
+	column asset_type
+		dataType: string
+		lineageTag: 80a3e433-6e7a-5ae4-b034-b02d0a8c34e2
+		summarizeBy: none
+		sourceColumn: asset_type
+
+	column district
+		dataType: string
+		lineageTag: 3e823c87-40b1-5fdb-a834-7f8c44214ba4
+		summarizeBy: none
+		sourceColumn: district
+
+	column material
+		dataType: string
+		lineageTag: 524498c6-b8dd-5938-9183-0a5007286527
+		summarizeBy: none
+		sourceColumn: material
+
+	column diameter_in
+		dataType: int64
+		formatString: 0
+		lineageTag: 22b41642-7ad3-56f1-9fd5-e9ecdb6f2754
+		summarizeBy: none
+		sourceColumn: diameter_in
+
+	column install_year
+		dataType: int64
+		formatString: 0
+		lineageTag: 02fcd51c-7ee7-51c4-9c43-ca7f79e0674b
+		summarizeBy: none
+		sourceColumn: install_year
+
+	column status
+		dataType: string
+		lineageTag: 2d4ea833-3d04-5471-a47f-f7edb5539789
+		summarizeBy: none
+		sourceColumn: status
+
+	column x_ft
+		dataType: int64
+		formatString: 0
+		lineageTag: ac66cfd3-fe9c-5e96-b0b5-45f3ddf20f01
+		summarizeBy: none
+		sourceColumn: x_ft
+
+	column y_ft
+		dataType: int64
+		formatString: 0
+		lineageTag: d898faa6-c18c-5c86-8512-cc6959f41608
+		summarizeBy: none
+		sourceColumn: y_ft
+
+	partition assets = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(Web.Contents(DataUrl, [RelativePath = "assets.csv"]), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Blanks = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"asset_id", type text}, {"asset_type", type text}, {"district", type text}, {"material", type text}, {"diameter_in", Int64.Type}, {"install_year", Int64.Type}, {"status", type text}, {"x_ft", Int64.Type}, {"y_ft", Int64.Type}}, "en-US")
+				in
+				    Typed
+

@@ -1,0 +1,278 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "p1v07",
+  "position": {
+    "x": 622,
+    "y": 182,
+    "z": 6000,
+    "height": 300,
+    "width": 638,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "districts"
+                    }
+                  },
+                  "Property": "district"
+                }
+              },
+              "queryRef": "districts.district",
+              "nativeQueryRef": "district",
+              "displayName": "District"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "pressure"
+                    }
+                  },
+                  "Property": "% under 35 psi"
+                }
+              },
+              "queryRef": "pressure.% under 35 psi",
+              "nativeQueryRef": "% under 35 psi",
+              "displayName": "Under 35"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "pressure"
+                    }
+                  },
+                  "Property": "Lowest psi"
+                }
+              },
+              "queryRef": "pressure.Lowest psi",
+              "nativeQueryRef": "Lowest psi",
+              "displayName": "Low psi"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "work_orders"
+                    }
+                  },
+                  "Property": "Repeat assets"
+                }
+              },
+              "queryRef": "work_orders.Repeat assets",
+              "nativeQueryRef": "Repeat assets",
+              "displayName": "Assets"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "work_orders"
+                    }
+                  },
+                  "Property": "Repeat work orders"
+                }
+              },
+              "queryRef": "work_orders.Repeat work orders",
+              "nativeQueryRef": "Repeat work orders",
+              "displayName": "Repeats"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "assets"
+                    }
+                  },
+                  "Property": "Repeat work orders per 100 assets"
+                }
+              },
+              "queryRef": "assets.Repeat work orders per 100 assets",
+              "nativeQueryRef": "Repeat work orders per 100 assets",
+              "displayName": "Per 100"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "districts"
+                    }
+                  },
+                  "Property": "result"
+                }
+              },
+              "queryRef": "districts.result",
+              "nativeQueryRef": "result",
+              "displayName": "Result"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "pressure"
+                  }
+                },
+                "Property": "% under 35 psi"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": false
+      }
+    },
+    "objects": {
+      "grid": [
+        {
+          "properties": {
+            "rowPadding": {
+              "expr": {
+                "Literal": {
+                  "Value": "4D"
+                }
+              }
+            },
+            "textSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'The numbers behind the dots'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'The numbers behind the dots'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "p1v07f",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "districts"
+              }
+            },
+            "Property": "district"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "t",
+              "Entity": "districts",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "Not": {
+                  "Expression": {
+                    "In": {
+                      "Expressions": [
+                        {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Source": "t"
+                              }
+                            },
+                            "Property": "district"
+                          }
+                        }
+                      ],
+                      "Values": [
+                        [
+                          {
+                            "Literal": {
+                              "Value": "null"
+                            }
+                          }
+                        ]
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

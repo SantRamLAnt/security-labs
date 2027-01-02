@@ -1,0 +1,155 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "p1v08",
+  "position": {
+    "x": 622,
+    "y": 492,
+    "z": 7000,
+    "height": 186,
+    "width": 638,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "What I’d do next",
+                    "textStyle": {
+                      "fontSize": "12pt",
+                      "color": "#15252B",
+                      "fontWeight": "bold",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Summit Hill: ",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#15252B",
+                      "fontWeight": "bold",
+                      "fontFamily": "Segoe UI"
+                    }
+                  },
+                  {
+                    "value": "check valves and main sizes first. It’s the highest ground, and the six mains that keep failing are cast iron from 1934 to 1957.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#15252B",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Ridge Park: ",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#15252B",
+                      "fontWeight": "bold",
+                      "fontFamily": "Segoe UI"
+                    }
+                  },
+                  {
+                    "value": "a supply question. It’s high ground with no repeat repairs.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#15252B",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Old Town: ",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#15252B",
+                      "fontWeight": "bold",
+                      "fontFamily": "Segoe UI"
+                    }
+                  },
+                  {
+                    "value": "a pipe age question. Pressure is fine, and the seven repeat mains are cast iron from 1928 to 1959.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#15252B",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Overlap shows where to look first. It doesn’t prove low pressure causes the repairs.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#55666D",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
